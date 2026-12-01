@@ -77,8 +77,10 @@ Sample programs in `/programs`:
 
 - `palindrome.c4` reads one line and prints `yes` if it is a palindrome
   and `no` otherwise. It keeps the line as a single base-257 number, so
-  it takes time exponential in the line length: about 3 seconds for 3
-  characters and 14 minutes for 4 (with a native build).
+  it takes time exponential in the line length: each extra character
+  makes it about 257 times slower. With a native build, 3 characters
+  take 3 seconds, 4 take 14 minutes, 5 about 2.5 days and 6 about 2
+  years.
 
 ## Sample Program: HELLO WORLD!
 
