@@ -44,8 +44,8 @@ The following commands are available:
 - `-` decrement current register up to 0
 - `[` jump target; skips past the matching `]` if current register is zero
 - `]` jumps to matching `[` if current register is not zero
-- `.` writes the current register to stdout as a byte (modulo 256)
-- `,` reads one byte from stdin into the current register (0 at end of input)
+- `.` writes the current register minus 1 to stdout as a byte (modulo 256)
+- `,` reads one byte from stdin plus 1 into the current register (0 at end of input)
 
 Internally, the interpreter implements an abstract machine for the
 4-counter machine. The abstract machine has configurations 
@@ -59,11 +59,14 @@ of arbitrary size. Transitions implement the semantics described above.
     $ echo 'hello' | ./c4 cat.c4        # cat.c4: ,[.,]
     hello
 
+I/O is shifted by one so that 0 can mean end of input, like C's EOF = -1:
+byte b is stored as b+1, and a register holding n writes byte n-1.
+
 If the program file can't be read, `c4` prints an error and exits with code 1.
 
 ## Sample Program: HELLO WORLD!
 
     ++++++++>+++++++++[->>>[->>+>+>]>>>[->+>>>]
-	>>]>.---.+++++++..+++.+[-->+>>>]>--------.[-
-	>++>>>]>+++++++++++++++.--------.+++.------.
+	>>]>+.---.+++++++..+++.+[-->+>>>]>--------.[
+	->++>>>]>++++++++++++++.--------.+++.------.
 	--------.[-->+>>>]>-.

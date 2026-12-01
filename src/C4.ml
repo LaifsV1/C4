@@ -6,8 +6,8 @@
 type nat = Z.t (* natural numbers of arbitrary size, never negative *)
 let inc n = Z.succ n
 let dec n = if Z.equal n Z.zero then n else Z.pred n
-let char_of_nat n = Char.chr (Z.to_int (Z.extract n 0 8))
-let read_nat () = flush stdout; try Z.of_int (input_byte stdin) with End_of_file -> Z.zero
+let char_of_nat n = Char.chr (Z.to_int (Z.extract (Z.pred n) 0 8))
+let read_nat () = flush stdout; Z.of_int (try input_byte stdin + 1 with End_of_file -> 0)
 
 type register = nat (* counters *)
 type command = I    (* increments current register *)
@@ -15,8 +15,8 @@ type command = I    (* increments current register *)
              | N    (* select next register, wrapping around *)
              | T    (* skip past matching J if current register is 0 *)
              | J    (* jump back to matching T if current register is not 0 *)
-             | Out  (* print current register as a byte, modulo 256 *)
-             | In   (* read one byte into current register, 0 at end of input *)
+             | Out  (* write current register minus 1 as a byte, modulo 256 *)
+             | In   (* read one byte plus 1 into current register, 0 at end of input *)
 type program = command list
 type counter_machine = (register   (* register 1 *)
                         * register (* register 2 *)
