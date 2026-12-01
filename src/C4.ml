@@ -82,8 +82,11 @@ let run_cmd s = let _ = run_prog (lexer s) in ()
 let read_file filename = In_channel.with_open_bin filename In_channel.input_all
 
 let main () =
-  if Array.length Sys.argv <> 2 then (prerr_endline "usage: c4 <file_name>"; exit 2);
-  try ignore (run (read_file Sys.argv.(1))) with
+  try match Sys.argv with
+    | [|_; "-e"; prog|] -> ignore (run prog)
+    | [|_; file|] when file <> "-e" -> ignore (run (read_file file))
+    | _ -> prerr_endline "usage: c4 <file_name> | c4 -e <program>"; exit 2
+  with
   | Sys_error msg -> prerr_endline ("c4: " ^ msg); exit 1
   | e -> prerr_endline ("c4: " ^ Printexc.to_string e); exit 1
 

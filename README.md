@@ -19,6 +19,11 @@ The following executes a given file:
 
     ./c4 <file_name>
 
+or runs a program given as a string (single quotes, since the shell
+treats `>` as a redirect):
+
+    ./c4 -e '<program>'
+
 The interpreter can also be loaded into the OCaml toplevel, where
 `run "<program>"` returns the final machine configuration:
 
