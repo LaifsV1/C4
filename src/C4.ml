@@ -3,21 +3,20 @@
 (* 11/03/2019 *)
 
 (* Abstract Syntax *)
-type nat = Nil | Suc of nat
-let inc n = Suc n
-let dec = function Nil -> Nil | Suc n -> n
-let rec int_of_nat n acc = if acc > 127 then 127 else (match n with Nil -> acc | Suc n -> int_of_nat n (acc+1))
-let char_of_nat n = Char.chr (int_of_nat n 0)
-let rec nat_of_int n = if n<=0 then Nil else Suc(nat_of_int (n-1))
+type nat = Z.t (* natural numbers of arbitrary size, never negative *)
+let inc n = Z.succ n
+let dec n = if Z.equal n Z.zero then n else Z.pred n
+let char_of_nat n = Char.chr (Z.to_int (Z.extract n 0 8))
+let read_nat () = flush stdout; try Z.of_int (input_byte stdin) with End_of_file -> Z.zero
 
 type register = nat (* counters *)
 type command = I    (* increments current register *)
-             | D    (* decrements current register up to Nil *)
+             | D    (* decrements current register down to 0 *)
              | N    (* select next register, wrapping around *)
-             | T    (* target for jump *)
-             | J    (* rewind program until matching target is found, or program start is reached *)
-             | Out  (* print character at current register. Must be between 0-255 *)
-             | In   (* waits and stores user input at current register *)
+             | T    (* skip past matching J if current register is 0 *)
+             | J    (* jump back to matching T if current register is not 0 *)
+             | Out  (* print current register as a byte, modulo 256 *)
+             | In   (* read one byte into current register, 0 at end of input *)
 type program = command list
 type counter_machine = (register   (* register 1 *)
                         * register (* register 2 *)
@@ -27,73 +26,65 @@ type counter_machine = (register   (* register 1 *)
                         * program) (* old commands, default = empty program *)
 
 (* Operational Semantics *)
+let nesting close x = if x = close then -1 else if x = T || x = J then 1 else 0
+let rec seek close depth (src, dst) =
+  match src with
+  | [] -> ([], dst)
+  | x::src' when x = close && depth = 0 -> (src', x::dst)
+  | x::src' -> seek close (depth + nesting close x) (src', x::dst)
+
 let transition ((r1,r2,r3,r4,new_prog,old_prog):counter_machine) :(counter_machine) =
+  let zero = Z.equal r1 Z.zero in
+  let fwd (n,o) = (r1,r2,r3,r4,n,o) and back (o,n) = (r1,r2,r3,r4,n,o) in
   match new_prog with
   | [] -> (r1,r2,r3,r4,new_prog,old_prog)
   | I::new_prog' -> (inc r1,r2,r3,r4,new_prog',I::old_prog)
   | D::new_prog' -> (dec r1,r2,r3,r4,new_prog',D::old_prog)
   | N::new_prog' -> (r2,r3,r4,r1,new_prog',N::old_prog)
+  | T::new_prog' when zero -> fwd (seek J 0 (new_prog',T::old_prog))
   | T::new_prog' -> (r1,r2,r3,r4,new_prog',T::old_prog)
-  | J::new_prog' ->
-     if r1 = Nil then (r1,r2,r3,r4,new_prog',J::old_prog) else
-     let rec scan_open ((r1,r2,r3,r4,new_prog,old_prog):counter_machine) to_skip :(counter_machine) =
-       (match old_prog with
-        | [] -> (r1,r2,r3,r4,new_prog,old_prog)
-        | T::old_prog' -> if to_skip=0 then (r1,r2,r3,r4,new_prog,old_prog)
-                          else scan_open (r1,r2,r3,r4,T::new_prog,old_prog') (to_skip-1)
-        | J::old_prog' -> scan_open (r1,r2,r3,r4,J::new_prog,old_prog') (to_skip+1)
-        | x::old_prog' -> scan_open (r1,r2,r3,r4,x::new_prog,old_prog') to_skip)
-     in scan_open (r1,r2,r3,r4,new_prog,old_prog) 0
+  | J::new_prog' when zero -> (r1,r2,r3,r4,new_prog',J::old_prog)
+  | J::_ -> back (seek T 0 (old_prog,new_prog))
   | Out::new_prog' -> print_char (char_of_nat r1);(r1,r2,r3,r4,new_prog',Out::old_prog)
-  | In::new_prog' -> let input = nat_of_int(int_of_string(read_line())) in
+  | In::new_prog' -> let input = read_nat () in
                       (input,r2,r3,r4,new_prog',In::old_prog)
 
 (* Toplevel *)
-let rec run config =
+let rec run_machine config =
   match config with
   | (_,_,_,_,[],_) -> config
-  | _ -> run (transition config)
+  | _ -> run_machine (transition config)
 
 let explode s =
   let rec exp i l =
     if i < 0 then l else exp (i - 1) (s.[i] :: l) in
   exp (String.length s - 1) []
-                  
+
 let lexer s =
   let ls = explode s in
-  let rec parse_helper = function
-    | [] -> []
-    | '+'::xs -> I::(parse_helper xs)
-    | '-'::xs -> D::(parse_helper xs)
-    | '>'::xs -> N::(parse_helper xs)
-    | '['::xs -> T::(parse_helper xs)
-    | ']'::xs -> J::(parse_helper xs)
-    | '.'::xs -> Out::(parse_helper xs)
-    | ','::xs -> In::(parse_helper xs)
-    | _::xs -> parse_helper xs
-  in parse_helper ls
+  let rec parse_helper acc = function
+    | [] -> List.rev acc
+    | '+'::xs -> parse_helper (I::acc) xs
+    | '-'::xs -> parse_helper (D::acc) xs
+    | '>'::xs -> parse_helper (N::acc) xs
+    | '['::xs -> parse_helper (T::acc) xs
+    | ']'::xs -> parse_helper (J::acc) xs
+    | '.'::xs -> parse_helper (Out::acc) xs
+    | ','::xs -> parse_helper (In::acc) xs
+    | _::xs -> parse_helper acc xs
+  in parse_helper [] ls
 
-let new_config prog = (Nil,Nil,Nil,Nil,prog,[])
-let run_prog prog = run (new_config prog)
+let new_config prog = (Z.zero,Z.zero,Z.zero,Z.zero,prog,[])
+let run_prog prog = run_machine (new_config prog)
 let run s = run_prog (lexer s)
 let run_cmd s = let _ = run_prog (lexer s) in ()
 
-let read_file filename = 
-  let lines = ref "" in
-  let chan = open_in filename in
-  try
-    while true; do
-      lines := !lines ^ input_line chan
-    done; !lines
-  with End_of_file ->
-    close_in chan;
-    !lines ;;
-                
-let _ =
-  let file = Sys.argv.(1) in
-  let program = read_file file in
-  let _ =
-      try
-        run program
-      with e -> exit 1
-  in exit 0
+let read_file filename = In_channel.with_open_bin filename In_channel.input_all
+
+let main () =
+  if Array.length Sys.argv <> 2 then (prerr_endline "usage: c4 <file_name>"; exit 2);
+  try ignore (run (read_file Sys.argv.(1))) with
+  | Sys_error msg -> prerr_endline ("c4: " ^ msg); exit 1
+  | e -> prerr_endline ("c4: " ^ Printexc.to_string e); exit 1
+
+let _ = if not !Sys.interactive then main ()

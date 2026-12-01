@@ -8,13 +8,25 @@ are actually enough to be Turing Complete, done by simulating four
 counters using two, but that would make programming very hard.
 
 ## Compiling the C4 interpreter
+Counters use [Zarith](https://github.com/ocaml/Zarith) for arbitrary-size
+integers (`opam install zarith`). From the `src` directory:
 
-    ocamlc C4.ml -o c4
+    cd src
+    ocamlfind ocamlc -package zarith -linkpkg C4.ml -o c4
 
 ## Usage
 The following executes a given file:
 
     ./c4 <file_name>
+
+The interpreter can also be loaded into the OCaml toplevel, where
+`run "<program>"` returns the final machine configuration:
+
+    #use "topfind";;
+    #require "zarith";;
+    #install_printer Z.pp_print;;
+    #use "C4.ml";;
+    run "++++++++.";;
 
 Programs are text files written in `C4`. Characters that are not
 commands will be ignored. Only `>`,`+`,`-`,`[`,`]`,`.` and `,` are
@@ -25,10 +37,10 @@ The following commands are available:
 - `>` next register (starting at `r1`, it loops from `r4` to `r1`)
 - `+` increment current register indefinitely
 - `-` decrement current register up to 0
-- `[` jump target
+- `[` jump target; skips past the matching `]` if current register is zero
 - `]` jumps to matching `[` if current register is not zero
-- `.` prints ASCII value of current register up to 127 (>127 = 127)
-- `,` waits for user to input an integer into current register (>=0)
+- `.` writes the current register to stdout as a byte (modulo 256)
+- `,` reads one byte from stdin into the current register (0 at end of input)
 
 Internally, the interpreter implements an abstract machine for the
 4-counter machine. The abstract machine has configurations 
@@ -36,9 +48,15 @@ Internally, the interpreter implements an abstract machine for the
 stacks that contain the commands to run. Counters hold a natural number
 of arbitrary size. Transitions implement the semantics described above.
 
-I do no error handling, so expect the interpreter to crash on I/O.
+## I/O
+`,` and `.` read and write raw bytes, which makes every C4 program a Unix filter:
 
-### Sample Program: HELLO WORLD!
+    $ echo 'hello' | ./c4 cat.c4        # cat.c4: ,[.,]
+    hello
+
+If the program file can't be read, `c4` prints an error and exits with code 1.
+
+## Sample Program: HELLO WORLD!
 
     ++++++++>+++++++++[->>>[->>+>+>]>>>[->+>>>]
 	>>]>.---.+++++++..+++.+[-->+>>>]>--------.[-
