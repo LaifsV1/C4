@@ -65,6 +65,21 @@ print `A` (65) a register must hold 66, and reading `A` stores 66.
 
 If the program file can't be read, `c4` prints an error and exits with code 1.
 
+## Programs
+Sample programs in `/programs`:
+- `hello_world.c4` prints `HELLO WORLD!`
+- `cat.c4` copies stdin to stdout
+- `ord.c4` prints the value of each input byte in decimal, one per line:
+
+      $ printf 'A\n' | ./c4 ord.c4
+      65
+      10
+
+- `palindrome.c4` reads one line and prints `yes` if it is a palindrome
+  and `no` otherwise. It keeps the line as a single base-257 number, so
+  it takes time exponential in the line length: about 3 seconds for 3
+  characters and 14 minutes for 4 (with a native build).
+
 ## Sample Program: HELLO WORLD!
 
     ++++++++>+++++++++[->>>[->>+>+>]>>>[->+>>>]
