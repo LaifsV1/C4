@@ -60,7 +60,8 @@ of arbitrary size. Transitions implement the semantics described above.
     hello
 
 I/O is shifted by one so that 0 can mean end of input, like C's EOF = -1:
-byte b is stored as b+1, and a register holding n writes byte n-1.
+byte b is stored as b+1, and a register holding n writes byte n-1. So to
+print `A` (65) a register must hold 66, and reading `A` stores 66.
 
 If the program file can't be read, `c4` prints an error and exits with code 1.
 
