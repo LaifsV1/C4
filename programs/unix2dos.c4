@@ -1,0 +1,11 @@
+UNIX TO DOS
+                                                          copies the input but puts a carriage return before each newline
+                                                          that lacks one turning unix line endings into dos ones
+,                                                         read a byte into r1 which is 0 at the end of input
+[[->>>+>]>>>[->+>>+>]>>>----------[->+>>>[[-]>->>>]]      r4 = 1 if r1 is a newline
+>[->>>+>>>[->->>>]>>]>>[-]>[-++++++++++++++.[-]]          if so print a carriage return unless the last byte was one
+>>[->>>+>]>>>[->+>>+>]>>>-------------[->+>>>[[-]>->>>]]  r2 = 1 if r1 is a carriage return
+>[->>+>>]
+>.[-]                                                     print r1
+,                                                         read the next byte
+]                                                         until the end of input

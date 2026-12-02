@@ -79,6 +79,7 @@ Sample programs in `/programs`:
     wc_c.c4         counts bytes, like wc -c
     wc_l.c4         counts lines, like wc -l
     dos2unix.c4     turns DOS line endings into Unix ones
+    unix2dos.c4     turns Unix line endings into DOS ones
     upper.c4        uppercases ASCII letters, like tr a-z A-Z
     lower.c4        lowercases ASCII letters, like tr A-Z a-z
     squeeze.c4      squeezes runs of spaces, like tr -s ' '
