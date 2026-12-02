@@ -75,6 +75,13 @@ Sample programs in `/programs`:
       65
       10
 
+- `wc_c.c4` and `wc_l.c4` count the bytes and lines of the input,
+  like `wc -c` and `wc -l`. They take time linear in the input size,
+  about 5 seconds per megabyte with a native build:
+
+      $ seq 1000 | ./c4 wc_l.c4
+      1000
+
 - `palindrome.c4` reads one line and prints `yes` if it is a palindrome
   and `no` otherwise. It keeps the line as a single base-257 number, so
   it takes time exponential in the line length: each extra character

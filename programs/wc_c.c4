@@ -1,0 +1,26 @@
+BYTE COUNT
+                                                          counts the bytes of the input and prints the count in decimal
+>>>,                                                      read a byte into r4 which is 0 at the end of input
+[[-]>+                                                    r1 = r1 plus 1
+>>>,                                                      read the next byte
+]                                                         until the end of input
+                                                          print r1 in decimal using all four registers and leaving them 0
+                                                          phase 1 pushes the digits of r1 onto r3 lowest first as a
+                                                          base 11 number with digits 1 to 10 so a 0 digit is never lost
+>[>>[->>>+>]>>>[->+++++++++++>>>]>+                       r3 = r3 times 11 plus 1
+>>[->>+>>[->>+>>[->>+>>[->>+>>[->>+>>[->>+>>[->>+>>[->>+  r4 = r1 div 10 and r3 gets r1 mod 10 added
+>>[->>+>>[->>+---------->+>>]>[>>>]]>[>>>]]>[>>>]]>[>>>]
+]>[>>>]]>[>>>]]>[>>>]]>[>>>]]>[>>>]>>>]
+>>>[->+>>>]                                               r1 = r4
+>]                                                        repeat while r1 is not 0
+>>[->+>>>]>>>+>>[[->>>+>]>>->>]>>[->+>>>]                 if r3 is 0 the number was 0 so push a single 0 digit
+>[->>+>>]                                                 r1 = r3
+                                                          phase 2 pops digits off r1 and prints them highest first
+>>[>>+>>[->>+>>[->>+>>[->>+>>[->>+>>[->>+>>[->>+>>[->>+>  r3 = 1 plus r1 mod 11 and r4 = r1 div 11
+>[->>+>>[->>+>>[->>+>>[->>+----------->+>>]>[>>>]]>[>>>]
+]>[>>>]]>[>>>]]>[>>>]]>[>>>]]>[>>>]]>[>>>]]>[>>>]]>[>>>]
+>>>]
+>>+++++++++++++++++++++++++++++++++++++++++++++++.[-]     print the digit as the character 0 to 9
+>[->+>>>]                                                 r1 = r4
+>]                                                        repeat while digits remain
+>>+++++++++++.[-]                                         print a newline
