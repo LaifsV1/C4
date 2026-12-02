@@ -14,6 +14,11 @@ integers (`opam install zarith`). From the `src` directory:
     cd src
     ocamlfind ocamlc -package zarith -linkpkg C4.ml -o c4
 
+This builds OCaml bytecode, run by OCaml's virtual machine. For a native
+build, about 4 times faster, use `ocamlopt` instead:
+
+    ocamlfind ocamlopt -package zarith -linkpkg C4.ml -o c4
+
 ## Usage
 The following executes a given file:
 
@@ -67,39 +72,31 @@ If the program file can't be read, `c4` prints an error and exits with code 1.
 
 ## Programs
 Sample programs in `/programs`:
-- `hello_world.c4` prints `HELLO WORLD!`
-- `cat.c4` copies stdin to stdout
-- `ord.c4` prints the value of each input byte in decimal, one per line:
 
-      $ printf 'A\n' | ./c4 ord.c4
-      65
-      10
+    hello_world.c4  prints HELLO WORLD!
+    cat.c4          copies input to output
+    ord.c4          prints the value of each input byte, one per line
+    wc_c.c4         counts bytes, like wc -c
+    wc_l.c4         counts lines, like wc -l
+    dos2unix.c4     turns DOS line endings into Unix ones
+    upper.c4        uppercases ASCII letters, like tr a-z A-Z
+    lower.c4        lowercases ASCII letters, like tr A-Z a-z
+    squeeze.c4      squeezes runs of spaces, like tr -s ' '
+    rot13.c4        applies ROT13, so running it twice undoes it
+    palindrome.c4   prints yes if a line is a palindrome, no if not
 
-- `wc_c.c4` and `wc_l.c4` count the bytes and lines of the input,
-  like `wc -c` and `wc -l`. They take time linear in the input size,
-  about 5 seconds per megabyte with a native build:
+For example:
 
-      $ seq 1000 | ./c4 wc_l.c4
-      1000
+    $ seq 1000 | ./c4 wc_l.c4
+    1000
+    $ echo 'Hello, World!' | ./c4 rot13.c4
+    Uryyb, Jbeyq!
 
-- `dos2unix.c4` turns DOS line endings into Unix ones, dropping each
-  carriage return that comes right before a newline. It takes about a
-  minute per megabyte with a native build.
-
-- `upper.c4` and `lower.c4` change the case of ASCII letters, like
-  `tr a-z A-Z` and `tr A-Z a-z`. Every other byte is copied unchanged,
-  so UTF-8 text is safe but accented letters keep their case. They
-  take about 20 seconds per megabyte of text with a native build:
-
-      $ echo 'Hello, World!' | ./c4 upper.c4
-      HELLO, WORLD!
-
-- `palindrome.c4` reads one line and prints `yes` if it is a palindrome
-  and `no` otherwise. It keeps the line as a single base-257 number, so
-  it takes time exponential in the line length: each extra character
-  makes it about 257 times slower. With a native build, 3 characters
-  take 3 seconds, 4 take 14 minutes, 5 about 2.5 days and 6 about 2
-  years.
+Most programs take time linear in their input, from 5 seconds per
+megabyte for `wc_c.c4` to a minute for `dos2unix.c4` with a native build.
+`palindrome.c4` is the exception: it keeps the whole line as one base-257
+number, so each extra character makes it about 257 times slower. With a
+native build, 4 characters take 14 minutes and 6 about 2 years.
 
 ## Sample Program: HELLO WORLD!
 

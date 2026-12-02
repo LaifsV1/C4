@@ -1,0 +1,9 @@
+SQUEEZE SPACES
+                                                          copies the input but squeezes each run of spaces into one space
+,                                                         read a byte into r1 which is 0 at the end of input
+[[->>>+>]>>>[->+>>+>]>>>--------------------------------  r4 = 1 if r1 is a space
+[->+>>>[[-]>->>>]]
+>>>[->+>>>]>>[->>+>[->>[-]>>]>]>>>[-]                     drop r1 if it and the last byte are both spaces and r2 = r4
+>>[.[-]]                                                  print r1 unless it was dropped
+,                                                         read the next byte
+]                                                         until the end of input

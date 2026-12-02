@@ -55,3 +55,8 @@ _build
 \#*
 .#*
 exp/
+
+# OCaml native build files and the interpreter binary
+*.cmx
+*.o
+src/c4

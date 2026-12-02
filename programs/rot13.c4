@@ -1,0 +1,16 @@
+ROT13
+                                                          copies the input moving each letter 13 places along the alphabet
+                                                          wrapping around and keeping its case so running it twice undoes it
+,                                                         read a byte into r1 which is 0 at the end of input
+[[->>>+>]>>>[->+>+>>]>>---------------------------------  r2 = r1 minus 65 which is 1 to 26 for a letter A to Z
+--------------------------------
+[>+>>>-------------[>->+>>-------------[[-]>>->>]]]       r3 = 1 if r2 is 1 to 13 and r4 = 1 if r2 is 14 to 26
+>[->>+++++++++++++>>]>[->------------->>>]                move r1 13 letters forward or back
+>[->>>+>]>>>[->+>+>>]>>---------------------------------  r2 = r1 minus 97 which is 1 to 26 for a letter a to z
+--------------------------------------------------------
+--------
+[>+>>>-------------[>->+>>-------------[[-]>>->>]]]       r3 = 1 if r2 is 1 to 13 and r4 = 1 if r2 is 14 to 26
+>[->>+++++++++++++>>]>[->------------->>>]                move r1 13 letters forward or back
+>.[-]                                                     print r1
+,                                                         read the next byte
+]                                                         until the end of input
