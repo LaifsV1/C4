@@ -1,0 +1,11 @@
+LOWERCASE
+                                                          copies the input turning uppercase letters into lowercase
+                                                          every other byte is copied unchanged
+,                                                         read a byte into r1 which is 0 at the end of input
+[[->>>+>]>>>[->+>+>>]>>---------------------------------  r2 = r1 minus 65 which is 1 to 26 for a letter
+--------------------------------
+[>+>>>--------------------------[[-]>->>>]]               r3 = 1 if r2 is 1 to 26 and r2 = 0 either way
+>[->>++++++++++++++++++++++++++++++++>>]                  if so r1 = r1 plus 32
+>>.[-]                                                    print r1
+,                                                         read the next byte
+]                                                         until the end of input

@@ -86,6 +86,14 @@ Sample programs in `/programs`:
   carriage return that comes right before a newline. It takes about a
   minute per megabyte with a native build.
 
+- `upper.c4` and `lower.c4` change the case of ASCII letters, like
+  `tr a-z A-Z` and `tr A-Z a-z`. Every other byte is copied unchanged,
+  so UTF-8 text is safe but accented letters keep their case. They
+  take about 20 seconds per megabyte of text with a native build:
+
+      $ echo 'Hello, World!' | ./c4 upper.c4
+      HELLO, WORLD!
+
 - `palindrome.c4` reads one line and prints `yes` if it is a palindrome
   and `no` otherwise. It keeps the line as a single base-257 number, so
   it takes time exponential in the line length: each extra character
