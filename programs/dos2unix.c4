@@ -1,0 +1,12 @@
+DOS TO UNIX
+                                                         copies the input but drops each carriage return that comes
+                                                         right before a newline turning dos line endings into unix ones
+,                                                        read a byte into r1 which is 0 at the end of input
+[[->>>+>]>>>[->+>>+>]>>>----------[->+>>>[[-]>->>>]]     r4 = 1 if r1 is a newline
+>>>[->+>[->>>->]>>>[-++++++++++++++.[-]]>>>]>>[-]        if a carriage return is pending print it unless r1 is a newline
+>[->>>+>]>>>[->+>>+>]>>>-------------[->+>>>[[-]>->>>]]  r4 = 1 if r1 is a carriage return
+>[->>+>>>[-]>>>]                                         if so hold it back as pending and drop r1
+>[.[-]]                                                  otherwise print r1
+,                                                        read the next byte
+]                                                        until the end of input
+>[->++++++++++++++.[-]>>>]                               print a carriage return still pending at the end

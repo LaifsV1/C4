@@ -82,6 +82,10 @@ Sample programs in `/programs`:
       $ seq 1000 | ./c4 wc_l.c4
       1000
 
+- `dos2unix.c4` turns DOS line endings into Unix ones, dropping each
+  carriage return that comes right before a newline. It takes about a
+  minute per megabyte with a native build.
+
 - `palindrome.c4` reads one line and prints `yes` if it is a palindrome
   and `no` otherwise. It keeps the line as a single base-257 number, so
   it takes time exponential in the line length: each extra character
