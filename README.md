@@ -80,6 +80,7 @@ Sample programs in `/programs`:
     wc_c.c4         counts bytes, like wc -c
     wc_l.c4         counts lines, like wc -l
     sum.c4          adds up the whole numbers in the input
+    gcd.c4          prints the greatest common divisor of the numbers
     dos2unix.c4     turns DOS line endings into Unix ones
     unix2dos.c4     turns Unix line endings into DOS ones
     upper.c4        uppercases ASCII letters, like tr a-z A-Z
@@ -87,6 +88,7 @@ Sample programs in `/programs`:
     squeeze.c4      squeezes runs of spaces, like tr -s ' '
     blank.c4        squeezes runs of blank lines, like cat -s
     rot13.c4        applies ROT13, so running it twice undoes it
+    parens.c4       prints yes if the parentheses are balanced, no if not
     palindrome.c4   prints yes if a line is a palindrome, no if not
 
 For example:
