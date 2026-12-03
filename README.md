@@ -108,6 +108,18 @@ a second per million in the total. `palindrome.c4` keeps the whole line
 as one base-257 number, so each extra character makes it about 257 times
 slower: 4 characters take 14 minutes and 6 about 2 years.
 
+## Programs as Images
+`tools/c4png.py` turns a program into a PNG with one pixel per command,
+and back. Each command is a 3-bit colour, one bit each for red, green
+and blue: `>` blue, `+` green, `-` cyan, `[` red, `]` magenta, `.`
+yellow, `,` white, and black pads the last row. Comments are lost.
+Some programs are in `/images`:
+
+    python3 c4png.py hello_world.c4 24 > hello_world.png
+    ./c4 <(python3 c4png.py hello_world.png)
+
+<img src="images/hello_world.png" width="200"> <img src="images/mandelbrot.png" width="200">
+
 ## Sample Program: Mandelbrot
 `mandelbrot.c4` has no register to spare for tracking which pixel it is
 on, so `grid.c4` prints the points for it: each pixel's coordinates 16
