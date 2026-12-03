@@ -121,10 +121,8 @@ Some programs are in `/images`:
 <img src="images/hello_world.png" width="200"> <img src="images/mandelbrot.png" width="200">
 
 ## Sample Program: Mandelbrot
-`mandelbrot.c4` has no register to spare for tracking which pixel it is
-on, so `grid.c4` prints the points for it: each pixel's coordinates 16
-times, one copy per iteration, so the input also sets the iteration
-limit. With a native build this takes about 6 minutes:
+`grid.c4` prints the points for `mandelbrot.c4` to draw. With a native
+build this takes about 6 minutes:
 
     $ ./c4 grid.c4 | ./c4 mandelbrot.c4
                ......................................::::::::::::::::::.............
