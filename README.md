@@ -90,6 +90,7 @@ Sample programs in `/programs`:
     rot13.c4        applies ROT13, so running it twice undoes it
     parens.c4       prints yes if the parentheses are balanced, no if not
     palindrome.c4   prints yes if a line is a palindrome, no if not
+    grid.c4         prints the points for mandelbrot.c4 to draw
     mandelbrot.c4   draws the Mandelbrot set, see below
 
 For example:
@@ -106,11 +107,12 @@ as one base-257 number, so each extra character makes it about 257 times
 slower: 4 characters take 14 minutes and 6 about 2 years.
 
 ## Sample Program: Mandelbrot
-`mandelbrot.c4` reads the points to draw from `mandelbrot.in`, which
-gives each pixel's coordinates once per iteration, so running out of
-copies ends the pixel. With a native build this takes about 6 minutes:
+`mandelbrot.c4` has no register to spare for tracking which pixel it is
+on, so `grid.c4` prints the points for it: each pixel's coordinates 16
+times, one copy per iteration, so the input also sets the iteration
+limit. With a native build this takes about 6 minutes:
 
-    $ ./c4 mandelbrot.c4 < mandelbrot.in
+    $ ./c4 grid.c4 | ./c4 mandelbrot.c4
                ......................................::::::::::::::::::.............
              ......................................::::::::::====--::::::::.........
              ..................................::::::::::::--++++==##::::::::.......
