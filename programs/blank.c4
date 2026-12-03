@@ -1,0 +1,11 @@
+SQUEEZE BLANK LINES
+                                                          copies the input but squeezes each run of blank lines into one
+                                                          like cat with s
+>+                                                        r2 = 1 as if the input started after a newline
+>>>,                                                      read a byte into r1 which is 0 at the end of input
+[[->>>+>]>>>[->+>>+>]>>>----------[->+>>>[[-]>->>>]]      r4 = 1 if r1 is a newline
+>[->[-]>[->>>+>>+>>>]>[->>>+>]>>->>+>>[->>->>]>>[->>>+>+  if so print it and add 1 to r2 unless r2 is already 2
+++++++++++.[-]]>]
+>[>[-]>>>.[-]]                                            otherwise print r1 and r2 = 0
+,                                                         read the next byte
+]                                                         until the end of input

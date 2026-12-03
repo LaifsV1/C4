@@ -76,13 +76,16 @@ Sample programs in `/programs`:
     hello_world.c4  prints HELLO WORLD!
     cat.c4          copies input to output
     ord.c4          prints the value of each input byte, one per line
+    hexdump.c4      prints the input in hexadecimal, like xxd -p
     wc_c.c4         counts bytes, like wc -c
     wc_l.c4         counts lines, like wc -l
+    sum.c4          adds up the whole numbers in the input
     dos2unix.c4     turns DOS line endings into Unix ones
     unix2dos.c4     turns Unix line endings into DOS ones
     upper.c4        uppercases ASCII letters, like tr a-z A-Z
     lower.c4        lowercases ASCII letters, like tr A-Z a-z
     squeeze.c4      squeezes runs of spaces, like tr -s ' '
+    blank.c4        squeezes runs of blank lines, like cat -s
     rot13.c4        applies ROT13, so running it twice undoes it
     palindrome.c4   prints yes if a line is a palindrome, no if not
 
@@ -95,7 +98,8 @@ For example:
 
 Most programs take time linear in their input, from 5 seconds per
 megabyte for `wc_c.c4` to a minute for `dos2unix.c4` with a native build.
-`palindrome.c4` is the exception: it keeps the whole line as one base-257
+`sum.c4` instead takes about half a second per million in the total.
+`palindrome.c4` is the real exception: it keeps the whole line as one base-257
 number, so each extra character makes it about 257 times slower. With a
 native build, 4 characters take 14 minutes and 6 about 2 years.
 
