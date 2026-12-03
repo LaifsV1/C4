@@ -113,10 +113,12 @@ slower: 4 characters take 14 minutes and 6 about 2 years.
 and back. Each command is a 3-bit colour, one bit each for red, green
 and blue: `>` blue, `+` green, `-` cyan, `[` red, `]` magenta, `.`
 yellow, `,` white, and black pads the last row. Comments are lost.
-Some programs are in `/images`:
+Some programs are in `/images`.
 
-    python3 c4png.py hello_world.c4 24 > hello_world.png
-    ./c4 <(python3 c4png.py hello_world.png)
+    python3 c4png.py hello_world.c4 > hello_world.png     # one pixel per command
+    python3 c4png.py hello_world.c4 24 > hello_world.png  # 24 by 24 squares
+    python3 c4png.py hello_world.png > hello_world.c4     # back to a program
+    ./c4 <(python3 c4png.py hello_world.png)              # run an image
 
 | `sierpinski.c4`: 24 KB → 0.9 KB | `mandelbrot.c4`: 172 KB → 3.4 KB |
 |---|---|
