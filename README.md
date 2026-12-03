@@ -96,12 +96,11 @@ For example:
     $ echo 'Hello, World!' | ./c4 rot13.c4
     Uryyb, Jbeyq!
 
-Most programs take time linear in their input, from 5 seconds per
-megabyte for `wc_c.c4` to a minute for `dos2unix.c4` with a native build.
-`sum.c4` instead takes about half a second per million in the total.
-`palindrome.c4` is the real exception: it keeps the whole line as one base-257
-number, so each extra character makes it about 257 times slower. With a
-native build, 4 characters take 14 minutes and 6 about 2 years.
+With a native build, most programs take 5 seconds (`wc_c.c4`) to a
+minute (`dos2unix.c4`) per megabyte of input. `sum.c4` takes about half
+a second per million in the total. `palindrome.c4` keeps the whole line
+as one base-257 number, so each extra character makes it about 257 times
+slower: 4 characters take 14 minutes and 6 about 2 years.
 
 ## Sample Program: HELLO WORLD!
 
