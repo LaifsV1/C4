@@ -118,7 +118,9 @@ Some programs are in `/images`:
     python3 c4png.py hello_world.c4 24 > hello_world.png
     ./c4 <(python3 c4png.py hello_world.png)
 
-<img src="images/hello_world.png" width="200"> <img src="images/mandelbrot.png" width="200">
+| `sierpinski.c4`: 24 KB → 0.9 KB | `mandelbrot.c4`: 172 KB → 3.4 KB |
+|---|---|
+| <img src="images/sierpinski.png" width="200"> | <img src="images/mandelbrot.png" width="200"> |
 
 ## Sample Program: Mandelbrot
 `grid.c4` prints the points for `mandelbrot.c4` to draw. With a native
@@ -200,3 +202,5 @@ build this takes about 6 minutes:
 	>>]>+.---.+++++++..+++.+[-->+>>>]>--------.[
 	->++>>>]>++++++++++++++.--------.+++.------.
 	--------.[-->+>>>]>-.
+
+<img src="images/hello_world.png" width="200">
