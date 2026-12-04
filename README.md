@@ -136,44 +136,6 @@ Some programs are in `/images`.
 
 <img src="images/hello_world.png" width="200">
 
-## Sample Program: Rule 110
-`rule110.c4` runs Rule 110, a cellular automaton that is Turing complete.
-Each copy in a pipe adds a generation, so 32 copies draw 32 rows:
-
-    $ ./c4 rule110.c4 < /dev/null | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4
-                                   #
-                                  ##
-                                 ###
-                                ## #
-                               #####
-                              ##   #
-                             ###  ##
-                            ## # ###
-                           ####### #
-                          ##     ###
-                         ###    ## #
-                        ## #   #####
-                       #####  ##   #
-                      ##   # ###  ##
-                     ###  #### # ###
-                    ## # ##  ##### #
-                   ######## ##   ###
-                  ##      ####  ## #
-                 ###     ##  # #####
-                ## #    ### ####   #
-               #####   ## ###  #  ##
-              ##   #  ##### # ## ###
-             ###  ## ##   ######## #
-            ## # ######  ##      ###
-           #######    # ###     ## #
-          ##     #   #### #    #####
-         ###    ##  ##  ###   ##   #
-        ## #   ### ### ## #  ###  ##
-       #####  ## ### ###### ## # ###
-      ##   # ##### ###    ######## #
-     ###  ####   ### #   ##      ###
-    ## # ##  #  ## ###  ###     ## #
-
 ## Sample Program: ASCII Mandelbrot
 `grid.c4` prints the points for `mandelbrot_ascii.c4` to draw. With a
 native build this takes about 6 minutes:
@@ -254,6 +216,44 @@ With a native build this takes about 2 and a half minutes:
     $ ./c4 dragon.c4 > dragon.svg
 
 <img src="images/dragon.svg" width="400">
+
+## Sample Program: Rule 110
+`rule110.c4` runs Rule 110, a cellular automaton that is Turing complete.
+Each copy in a pipe adds a generation, so 32 copies draw 32 rows:
+
+    $ ./c4 rule110.c4 < /dev/null | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4
+                                   #
+                                  ##
+                                 ###
+                                ## #
+                               #####
+                              ##   #
+                             ###  ##
+                            ## # ###
+                           ####### #
+                          ##     ###
+                         ###    ## #
+                        ## #   #####
+                       #####  ##   #
+                      ##   # ###  ##
+                     ###  #### # ###
+                    ## # ##  ##### #
+                   ######## ##   ###
+                  ##      ####  ## #
+                 ###     ##  # #####
+                ## #    ### ####   #
+               #####   ## ###  #  ##
+              ##   #  ##### # ## ###
+             ###  ## ##   ######## #
+            ## # ######  ##      ###
+           #######    # ###     ## #
+          ##     #   #### #    #####
+         ###    ##  ##  ###   ##   #
+        ## #   ### ### ## #  ###  ##
+       #####  ## ### ###### ## # ###
+      ##   # ##### ###    ######## #
+     ###  ####   ### #   ##      ###
+    ## # ##  #  ## ###  ###     ## #
 
 ## Sample Program: Mandelbrot and Julia Sets
 The programs in `quadratic_family/` repeat z = z² + c for every point
