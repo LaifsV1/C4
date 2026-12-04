@@ -95,6 +95,7 @@ Sample programs in `/programs`:
     mandelbrot.c4   draws the Mandelbrot set, see below
     tricorn.c4      draws the tricorn, the Mandelbrot set with z flipped
     dragon.c4       prints the dragon curve as an SVG image
+    mandelbrot_svg/ draws the Mandelbrot set as an SVG image, see below
 
 For example:
 
@@ -198,6 +199,17 @@ build this takes about 6 minutes:
                      ........................................::--::....
                          ......................................::::
                              ..................................
+
+## Sample Program: Mandelbrot SVG
+The programs in `mandelbrot_svg/` draw it in colour, piped together. Each
+round of `step1.c4`, `step2.c4` and `step3.c4` is one iteration. With a
+native build this takes about a minute:
+
+    p='./c4 grid.c4'
+    for i in $(seq 16); do p="$p | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4"; done
+    eval "$p | ./c4 svg.c4" > mandelbrot.svg
+
+<img src="images/mandelbrot_svg.svg" width="384">
 
 ## Sample Program: Dragon Curve
 With a native build this takes about 2 and a half minutes:

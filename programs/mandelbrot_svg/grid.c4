@@ -1,0 +1,11 @@
+MANDELBROT GRID
+                                                          prints a 96 by 80 grid of points for the mandelbrot steps
+                                                          one record per point: cr ci zx zy alive count with z = 0
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++  start a row with r2 = cr and r3 = columns left
+++++++++++++++++++++++++[>+>++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++
+[>>>.>>>.>>>++++++++++++++++++++++++++++++++++++++++++++  print cr then ci = r1 then the starting z and alive
+++++++++++++++++++++++..--------------------------------
+--------------------------------.-.->>+>-]
+>>>[-]>>>-]                                               until no rows are left
