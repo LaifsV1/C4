@@ -218,6 +218,37 @@ With a native build this takes about 2 and a half minutes:
 
 <img src="images/dragon.svg" width="400">
 
+## Sample Program: Tic-Tac-Toe
+You play X and move first. C4 completes its own line if it can, else
+blocks yours, else takes the centre, a corner or a side. With a native
+build it takes a few seconds per move:
+
+    $ ./c4 tictactoe.c4
+     1 | 2 | 3
+    ---+---+---
+     4 | 5 | 6
+    ---+---+---
+     7 | 8 | 9
+    Your move: 1
+     X | 2 | 3
+    ---+---+---
+     4 | O | 6
+    ---+---+---
+     7 | 8 | 9
+    Your move: 2
+     X | X | O
+    ---+---+---
+     4 | O | 6
+    ---+---+---
+     7 | 8 | 9
+    Your move: 9
+     X | X | O
+    ---+---+---
+     4 | O | 6
+    ---+---+---
+     O | 8 | X
+    C4 wins!
+
 ## Sample Program: Rule 110
 `rule110.c4` runs Rule 110, a cellular automaton that is Turing complete.
 Each copy in a pipe adds a generation, so 32 copies draw 32 rows:
