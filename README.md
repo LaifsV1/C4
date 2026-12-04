@@ -94,6 +94,7 @@ Sample programs in `/programs`:
     grid.c4              prints the points for mandelbrot_ascii.c4 and tricorn_ascii.c4 to draw
     mandelbrot_ascii.c4  draws the Mandelbrot set, see below
     tricorn_ascii.c4     draws the tricorn, the Mandelbrot set with z flipped
+    rule110.c4           runs the Rule 110 cellular automaton, see below
     dragon.c4            prints the dragon curve as an SVG image
     quadratic_family/    draws the Mandelbrot and Julia sets as SVG images, see below
 
@@ -134,6 +135,44 @@ Some programs are in `/images`.
 	--------.[-->+>>>]>-.
 
 <img src="images/hello_world.png" width="200">
+
+## Sample Program: Rule 110
+`rule110.c4` runs Rule 110, a cellular automaton that is Turing complete.
+Each copy in a pipe adds a generation, so 32 copies draw 32 rows:
+
+    $ ./c4 rule110.c4 < /dev/null | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4 | ./c4 rule110.c4
+                                   #
+                                  ##
+                                 ###
+                                ## #
+                               #####
+                              ##   #
+                             ###  ##
+                            ## # ###
+                           ####### #
+                          ##     ###
+                         ###    ## #
+                        ## #   #####
+                       #####  ##   #
+                      ##   # ###  ##
+                     ###  #### # ###
+                    ## # ##  ##### #
+                   ######## ##   ###
+                  ##      ####  ## #
+                 ###     ##  # #####
+                ## #    ### ####   #
+               #####   ## ###  #  ##
+              ##   #  ##### # ## ###
+             ###  ## ##   ######## #
+            ## # ######  ##      ###
+           #######    # ###     ## #
+          ##     #   #### #    #####
+         ###    ##  ##  ###   ##   #
+        ## #   ### ### ## #  ###  ##
+       #####  ## ### ###### ## # ###
+      ##   # ##### ###    ######## #
+     ###  ####   ### #   ##      ###
+    ## # ##  #  ## ###  ###     ## #
 
 ## Sample Program: ASCII Mandelbrot
 `grid.c4` prints the points for `mandelbrot_ascii.c4` to draw. With a
