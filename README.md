@@ -94,6 +94,7 @@ Sample programs in `/programs`:
     grid.c4         prints the points for mandelbrot.c4 and tricorn.c4 to draw
     mandelbrot.c4   draws the Mandelbrot set, see below
     tricorn.c4      draws the tricorn, the Mandelbrot set with z flipped
+    dragon.c4       prints the dragon curve as an SVG image
 
 For example:
 
@@ -197,6 +198,13 @@ build this takes about 6 minutes:
                      ........................................::--::....
                          ......................................::::
                              ..................................
+
+## Sample Program: Dragon Curve
+With a native build this takes about 2 and a half minutes:
+
+    $ ./c4 dragon.c4 > dragon.svg
+
+<img src="images/dragon.svg" width="400">
 
 ## Sample Program: HELLO WORLD!
 
