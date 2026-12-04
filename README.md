@@ -248,11 +248,16 @@ sets use one c for every point and start z at the point: replace
 
 The programs as images, one pixel per command, starting points first:
 
-| `mandelbrot.c4`: 749 B → 148 B | `rabbit.c4`: 977 B → 170 B | `san_marco.c4`: 893 B → 174 B | `dendrite.c4`: 999 B → 169 B |
-|---|---|---|---|
-| <img src="images/quadratic/mandelbrot.png" width="150"> | <img src="images/quadratic/rabbit.png" width="150"> | <img src="images/quadratic/san_marco.png" width="150"> | <img src="images/quadratic/dendrite.png" width="150"> |
-| `step1.c4`: 2.1 KB → 281 B | `step2.c4`: 2.2 KB → 290 B | `step3.c4`: 1.7 KB → 244 B | `svg.c4`: 173 KB → 4.8 KB |
-| <img src="images/quadratic/step1.png" width="150"> | <img src="images/quadratic/step2.png" width="150"> | <img src="images/quadratic/step3.png" width="150"> | <img src="images/quadratic/svg.png" width="150"> |
+| Program | Image |
+|---|---|
+| `mandelbrot.c4`<br>749 B → 148 B | <img src="images/quadratic/mandelbrot.png" width="150" height="150"> |
+| `rabbit.c4`<br>977 B → 170 B | <img src="images/quadratic/rabbit.png" width="150" height="150"> |
+| `san_marco.c4`<br>893 B → 174 B | <img src="images/quadratic/san_marco.png" width="150" height="150"> |
+| `dendrite.c4`<br>999 B → 169 B | <img src="images/quadratic/dendrite.png" width="150" height="150"> |
+| `step1.c4`<br>2.1 KB → 281 B | <img src="images/quadratic/step1.png" width="150" height="150"> |
+| `step2.c4`<br>2.2 KB → 290 B | <img src="images/quadratic/step2.png" width="150" height="150"> |
+| `step3.c4`<br>1.7 KB → 244 B | <img src="images/quadratic/step3.png" width="150" height="150"> |
+| `svg.c4`<br>173 KB → 4.8 KB | <img src="images/quadratic/svg.png" width="150" height="150"> |
 
 ## Sample Program: HELLO WORLD!
 
