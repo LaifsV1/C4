@@ -95,7 +95,7 @@ Sample programs in `/programs`:
     mandelbrot_ascii.c4  draws the Mandelbrot set, see below
     tricorn_ascii.c4     draws the tricorn, the Mandelbrot set with z flipped
     dragon.c4            prints the dragon curve as an SVG image
-    quadratic/           draws the Mandelbrot and Julia sets as SVG images, see below
+    quadratic_family/    draws the Mandelbrot and Julia sets as SVG images, see below
 
 For example:
 
@@ -125,6 +125,15 @@ Some programs are in `/images`.
 | `sierpinski_ascii.c4`: 24 KB → 0.9 KB | `mandelbrot_ascii.c4`: 172 KB → 3.4 KB |
 |---|---|
 | <img src="images/sierpinski_ascii.png" width="200"> | <img src="images/mandelbrot_ascii.png" width="200"> |
+
+## Sample Program: HELLO WORLD!
+
+    ++++++++>+++++++++[->>>[->>+>+>]>>>[->+>>>]
+	>>]>+.---.+++++++..+++.+[-->+>>>]>--------.[
+	->++>>>]>++++++++++++++.--------.+++.------.
+	--------.[-->+>>>]>-.
+
+<img src="images/hello_world.png" width="200">
 
 ## Sample Program: ASCII Mandelbrot
 `grid.c4` prints the points for `mandelbrot_ascii.c4` to draw. With a
@@ -208,14 +217,14 @@ With a native build this takes about 2 and a half minutes:
 <img src="images/dragon.svg" width="400">
 
 ## Sample Program: Mandelbrot and Julia Sets
-The programs in `quadratic/` repeat z = z² + c for every point and draw
-the result in colour. The first program prints the starting points, and
-each round of `step1.c4`, `step2.c4` and `step3.c4` is one iteration.
-Piping is not pure C4. A single C4 program could draw this too, as
-`mandelbrot_ascii.c4` does, but it would have to pack every value into
-its four counters, and that is much slower. The pipe instead carries each
-point's values from one program to the next, like a conveyor belt. With a
-native build this takes about a minute:
+The programs in `quadratic_family/` repeat z = z² + c for every point
+and draw the result in colour. The first program prints the starting
+points, and each round of `step1.c4`, `step2.c4` and `step3.c4` is one
+iteration. Piping is not pure C4. A single C4 program could draw this
+too, as `mandelbrot_ascii.c4` does, but it would have to pack every
+value into its four counters, and that is much slower. The pipe instead
+carries each point's values from one program to the next, like a
+conveyor belt. With a native build this takes about a minute:
 
     ./c4 mandelbrot.c4 |
     ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
@@ -242,24 +251,15 @@ sets use one c for every point and start z at the point: replace
 
 | `mandelbrot.c4` | `rabbit.c4` |
 |---|---|
-| <img src="images/quadratic/mandelbrot.svg" width="300"> | <img src="images/quadratic/rabbit.svg" width="300"> |
+| <img src="images/quadratic_family/mandelbrot.svg" width="300"> | <img src="images/quadratic_family/rabbit.svg" width="300"> |
 | `san_marco.c4` | `dendrite.c4` |
-| <img src="images/quadratic/san_marco.svg" width="300"> | <img src="images/quadratic/dendrite.svg" width="300"> |
+| <img src="images/quadratic_family/san_marco.svg" width="300"> | <img src="images/quadratic_family/dendrite.svg" width="300"> |
 
 The programs as images, one pixel per command:
 
 | Starting point | Image | Pipe | Image |
 |---|---|---|---|
-| `mandelbrot.c4`<br>749 B → 148 B | <img src="images/quadratic/mandelbrot.png" width="50" height="50"> | `step1.c4`<br>2.1 KB → 281 B | <img src="images/quadratic/step1.png" width="50" height="50"> |
-| `rabbit.c4`<br>977 B → 170 B | <img src="images/quadratic/rabbit.png" width="50" height="50"> | `step2.c4`<br>2.2 KB → 290 B | <img src="images/quadratic/step2.png" width="50" height="50"> |
-| `san_marco.c4`<br>893 B → 174 B | <img src="images/quadratic/san_marco.png" width="50" height="50"> | `step3.c4`<br>1.7 KB → 244 B | <img src="images/quadratic/step3.png" width="50" height="50"> |
-| `dendrite.c4`<br>999 B → 169 B | <img src="images/quadratic/dendrite.png" width="50" height="50"> | `svg.c4`<br>173 KB → 4.8 KB | <img src="images/quadratic/svg.png" width="50" height="50"> |
-
-## Sample Program: HELLO WORLD!
-
-    ++++++++>+++++++++[->>>[->>+>+>]>>>[->+>>>]
-	>>]>+.---.+++++++..+++.+[-->+>>>]>--------.[
-	->++>>>]>++++++++++++++.--------.+++.------.
-	--------.[-->+>>>]>-.
-
-<img src="images/hello_world.png" width="200">
+| `mandelbrot.c4`<br>749 B → 148 B | <img src="images/quadratic_family/mandelbrot.png" width="50" height="50"> | `step1.c4`<br>2.1 KB → 281 B | <img src="images/quadratic_family/step1.png" width="50" height="50"> |
+| `rabbit.c4`<br>977 B → 170 B | <img src="images/quadratic_family/rabbit.png" width="50" height="50"> | `step2.c4`<br>2.2 KB → 290 B | <img src="images/quadratic_family/step2.png" width="50" height="50"> |
+| `san_marco.c4`<br>893 B → 174 B | <img src="images/quadratic_family/san_marco.png" width="50" height="50"> | `step3.c4`<br>1.7 KB → 244 B | <img src="images/quadratic_family/step3.png" width="50" height="50"> |
+| `dendrite.c4`<br>999 B → 169 B | <img src="images/quadratic_family/dendrite.png" width="50" height="50"> | `svg.c4`<br>173 KB → 4.8 KB | <img src="images/quadratic_family/svg.png" width="50" height="50"> |
