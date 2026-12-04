@@ -246,18 +246,14 @@ sets use one c for every point and start z at the point: replace
 | `san_marco.c4` | `dendrite.c4` |
 | <img src="images/quadratic/san_marco.svg" width="300"> | <img src="images/quadratic/dendrite.svg" width="300"> |
 
-The programs as images, one pixel per command, starting points first:
+The programs as images, one pixel per command:
 
-| Program | Image |
-|---|---|
-| `mandelbrot.c4`<br>749 B → 148 B | <img src="images/quadratic/mandelbrot.png" width="50" height="50"> |
-| `rabbit.c4`<br>977 B → 170 B | <img src="images/quadratic/rabbit.png" width="50" height="50"> |
-| `san_marco.c4`<br>893 B → 174 B | <img src="images/quadratic/san_marco.png" width="50" height="50"> |
-| `dendrite.c4`<br>999 B → 169 B | <img src="images/quadratic/dendrite.png" width="50" height="50"> |
-| `step1.c4`<br>2.1 KB → 281 B | <img src="images/quadratic/step1.png" width="50" height="50"> |
-| `step2.c4`<br>2.2 KB → 290 B | <img src="images/quadratic/step2.png" width="50" height="50"> |
-| `step3.c4`<br>1.7 KB → 244 B | <img src="images/quadratic/step3.png" width="50" height="50"> |
-| `svg.c4`<br>173 KB → 4.8 KB | <img src="images/quadratic/svg.png" width="50" height="50"> |
+| Starting point | Image | Pipe | Image |
+|---|---|---|---|
+| `mandelbrot.c4`<br>749 B → 148 B | <img src="images/quadratic/mandelbrot.png" width="50" height="50"> | `step1.c4`<br>2.1 KB → 281 B | <img src="images/quadratic/step1.png" width="50" height="50"> |
+| `rabbit.c4`<br>977 B → 170 B | <img src="images/quadratic/rabbit.png" width="50" height="50"> | `step2.c4`<br>2.2 KB → 290 B | <img src="images/quadratic/step2.png" width="50" height="50"> |
+| `san_marco.c4`<br>893 B → 174 B | <img src="images/quadratic/san_marco.png" width="50" height="50"> | `step3.c4`<br>1.7 KB → 244 B | <img src="images/quadratic/step3.png" width="50" height="50"> |
+| `dendrite.c4`<br>999 B → 169 B | <img src="images/quadratic/dendrite.png" width="50" height="50"> | `svg.c4`<br>173 KB → 4.8 KB | <img src="images/quadratic/svg.png" width="50" height="50"> |
 
 ## Sample Program: HELLO WORLD!
 
