@@ -73,29 +73,29 @@ If the program file can't be read, `c4` prints an error and exits with code 1.
 ## Programs
 Sample programs in `/programs`:
 
-    hello_world.c4  prints HELLO WORLD!
-    cat.c4          copies input to output
-    ord.c4          prints the value of each input byte, one per line
-    hexdump.c4      prints the input in hexadecimal, like xxd -p
-    wc_c.c4         counts bytes, like wc -c
-    wc_l.c4         counts lines, like wc -l
-    sum.c4          adds up the whole numbers in the input
-    gcd.c4          prints the greatest common divisor of the numbers
-    dos2unix.c4     turns DOS line endings into Unix ones
-    unix2dos.c4     turns Unix line endings into DOS ones
-    upper.c4        uppercases ASCII letters, like tr a-z A-Z
-    lower.c4        lowercases ASCII letters, like tr A-Z a-z
-    squeeze.c4      squeezes runs of spaces, like tr -s ' '
-    blank.c4        squeezes runs of blank lines, like cat -s
-    rot13.c4        applies ROT13, so running it twice undoes it
-    parens.c4       prints yes if the parentheses are balanced, no if not
-    palindrome.c4   prints yes if a line is a palindrome, no if not
-    sierpinski.c4   draws the Sierpinski triangle
-    grid.c4         prints the points for mandelbrot.c4 and tricorn.c4 to draw
-    mandelbrot.c4   draws the Mandelbrot set, see below
-    tricorn.c4      draws the tricorn, the Mandelbrot set with z flipped
-    dragon.c4       prints the dragon curve as an SVG image
-    quadratic/      draws the Mandelbrot and Julia sets as SVG images, see below
+    hello_world.c4       prints HELLO WORLD!
+    cat.c4               copies input to output
+    ord.c4               prints the value of each input byte, one per line
+    hexdump.c4           prints the input in hexadecimal, like xxd -p
+    wc_c.c4              counts bytes, like wc -c
+    wc_l.c4              counts lines, like wc -l
+    sum.c4               adds up the whole numbers in the input
+    gcd.c4               prints the greatest common divisor of the numbers
+    dos2unix.c4          turns DOS line endings into Unix ones
+    unix2dos.c4          turns Unix line endings into DOS ones
+    upper.c4             uppercases ASCII letters, like tr a-z A-Z
+    lower.c4             lowercases ASCII letters, like tr A-Z a-z
+    squeeze.c4           squeezes runs of spaces, like tr -s ' '
+    blank.c4             squeezes runs of blank lines, like cat -s
+    rot13.c4             applies ROT13, so running it twice undoes it
+    parens.c4            prints yes if the parentheses are balanced, no if not
+    palindrome.c4        prints yes if a line is a palindrome, no if not
+    sierpinski_ascii.c4  draws the Sierpinski triangle
+    grid.c4              prints the points for mandelbrot_ascii.c4 and tricorn_ascii.c4 to draw
+    mandelbrot_ascii.c4  draws the Mandelbrot set, see below
+    tricorn_ascii.c4     draws the tricorn, the Mandelbrot set with z flipped
+    dragon.c4            prints the dragon curve as an SVG image
+    quadratic/           draws the Mandelbrot and Julia sets as SVG images, see below
 
 For example:
 
@@ -122,15 +122,15 @@ Some programs are in `/images`.
     python3 c4png.py hello_world.png > hello_world.c4     # back to a program
     ./c4 <(python3 c4png.py hello_world.png)              # run an image
 
-| `sierpinski.c4`: 24 KB → 0.9 KB | `mandelbrot.c4`: 172 KB → 3.4 KB |
+| `sierpinski_ascii.c4`: 24 KB → 0.9 KB | `mandelbrot_ascii.c4`: 172 KB → 3.4 KB |
 |---|---|
-| <img src="images/sierpinski.png" width="200"> | <img src="images/mandelbrot.png" width="200"> |
+| <img src="images/sierpinski_ascii.png" width="200"> | <img src="images/mandelbrot_ascii.png" width="200"> |
 
-## Sample Program: Mandelbrot
-`grid.c4` prints the points for `mandelbrot.c4` to draw. With a native
-build this takes about 6 minutes:
+## Sample Program: ASCII Mandelbrot
+`grid.c4` prints the points for `mandelbrot_ascii.c4` to draw. With a
+native build this takes about 6 minutes:
 
-    $ ./c4 grid.c4 | ./c4 mandelbrot.c4
+    $ ./c4 grid.c4 | ./c4 mandelbrot_ascii.c4
                ......................................::::::::::::::::::.............
              ......................................::::::::::====--::::::::.........
              ..................................::::::::::::--++++==##::::::::.......
@@ -164,9 +164,9 @@ build this takes about 6 minutes:
              ....................................::::::::::--==----::::::...........
                ......................................::::::::::::::::::.............
 
-`tricorn.c4` draws the tricorn the same way, in about a minute:
+`tricorn_ascii.c4` draws the tricorn the same way, in about a minute:
 
-    $ ./c4 grid.c4 | ./c4 tricorn.c4
+    $ ./c4 grid.c4 | ./c4 tricorn_ascii.c4
                              ..................................
                          ......................................::::
                      ........................................::--::....
@@ -211,8 +211,8 @@ With a native build this takes about 2 and a half minutes:
 The programs in `quadratic/` repeat z = z² + c for every point and draw
 the result in colour. The first program prints the starting points, and
 each round of `step1.c4`, `step2.c4` and `step3.c4` is one iteration.
-Piping is not pure C4. A single C4 program could draw this too, as the
-`mandelbrot.c4` above does, but it would have to pack every value into
+Piping is not pure C4. A single C4 program could draw this too, as
+`mandelbrot_ascii.c4` does, but it would have to pack every value into
 its four counters, and that is much slower. The pipe instead carries each
 point's values from one program to the next, like a conveyor belt. With a
 native build this takes about a minute:
