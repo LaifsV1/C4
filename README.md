@@ -95,7 +95,7 @@ Sample programs in `/programs`:
     mandelbrot.c4   draws the Mandelbrot set, see below
     tricorn.c4      draws the tricorn, the Mandelbrot set with z flipped
     dragon.c4       prints the dragon curve as an SVG image
-    mandelbrot_svg/ draws the Mandelbrot set as an SVG image, see below
+    quadratic/      draws the Mandelbrot and Julia sets as SVG images, see below
 
 For example:
 
@@ -207,12 +207,17 @@ With a native build this takes about 2 and a half minutes:
 
 <img src="images/dragon.svg" width="400">
 
-## Sample Program: Mandelbrot SVG
-The programs in `mandelbrot_svg/` draw it in colour, piped together. Each
-round of `step1.c4`, `step2.c4` and `step3.c4` is one iteration. With a
+## Sample Program: Mandelbrot and Julia Sets
+The programs in `quadratic/` repeat z = z² + c for every point and draw
+the result in colour. The first program prints the starting points, and
+each round of `step1.c4`, `step2.c4` and `step3.c4` is one iteration.
+Piping is not pure C4. A single C4 program could draw this too, as the
+`mandelbrot.c4` above does, but it would have to pack every value into
+its four counters, and that is much slower. The pipe instead carries each
+point's values from one program to the next, like a conveyor belt. With a
 native build this takes about a minute:
 
-    ./c4 grid.c4 |
+    ./c4 mandelbrot.c4 |
     ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
     ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
     ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
@@ -231,7 +236,15 @@ native build this takes about a minute:
     ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
     ./c4 svg.c4 > mandelbrot.svg
 
-<img src="images/mandelbrot_svg.svg" width="384">
+`mandelbrot.c4` gives each point its own c and starts z at 0. The Julia
+sets use one c for every point and start z at the point: replace
+`mandelbrot.c4` with `rabbit.c4`, `san_marco.c4` or `dendrite.c4`.
+
+| `mandelbrot.c4` | `rabbit.c4` |
+|---|---|
+| <img src="images/quadratic/mandelbrot.svg" width="300"> | <img src="images/quadratic/rabbit.svg" width="300"> |
+| `san_marco.c4` | `dendrite.c4` |
+| <img src="images/quadratic/san_marco.svg" width="300"> | <img src="images/quadratic/dendrite.svg" width="300"> |
 
 ## Sample Program: HELLO WORLD!
 
