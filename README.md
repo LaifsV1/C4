@@ -246,6 +246,12 @@ sets use one c for every point and start z at the point: replace
 | `san_marco.c4` | `dendrite.c4` |
 | <img src="images/quadratic/san_marco.svg" width="300"> | <img src="images/quadratic/dendrite.svg" width="300"> |
 
+The steps as images, one square per command:
+
+| `step1.c4`: 2.1 KB → 281 B | `step2.c4`: 2.2 KB → 290 B | `step3.c4`: 1.7 KB → 244 B |
+|---|---|---|
+| <img src="images/quadratic/step1.png" width="200"> | <img src="images/quadratic/step2.png" width="200"> | <img src="images/quadratic/step3.png" width="200"> |
+
 ## Sample Program: HELLO WORLD!
 
     ++++++++>+++++++++[->>>[->>+>+>]>>>[->+>>>]
