@@ -362,6 +362,8 @@ per key with a native build. Press Ctrl+C to quit:
 
 As in the maze, the last program picks the look.
 
-| Winning | Losing |
-|---|---|
-| <img src="images/shooter3d/win.gif" width="256"> | <img src="images/shooter3d/lose.gif" width="256"> |
+| | Winning | Losing |
+|---|---|---|
+| `screen_color.c4` | <img src="images/shooter3d/win_color.gif" width="256"> | <img src="images/shooter3d/lose_color.gif" width="256"> |
+| `screen_shade.c4` | <img src="images/shooter3d/win_shade.gif" width="256"> | <img src="images/shooter3d/lose_shade.gif" width="256"> |
+| `screen_ascii.c4` | <img src="images/shooter3d/win_ascii.gif" width="256"> | <img src="images/shooter3d/lose_ascii.gif" width="256"> |
