@@ -377,12 +377,15 @@ As in the maze, the last program picks the look.
 | `screen_shade.c4` | <img src="images/shooter3d/win_shade.gif" width="256"> | <img src="images/shooter3d/lose_shade.gif" width="256"> |
 | `screen_ascii.c4` | <img src="images/shooter3d/win_ascii.gif" width="256"> | <img src="images/shooter3d/lose_ascii.gif" width="256"> |
 
-The programs it adds to the maze, as images:
+The programs as images, one pixel per command:
 
 | Program | Image | Program | Image |
 |---|---|---|---|
+| `game.c4`<br>1.5 MB → 24 KB | <img src="images/shooter3d/game.png" width="50" height="50"> | `unpack.c4`<br>189 KB → 2.6 KB | <img src="images/shooter3d/unpack.png" width="50" height="50"> |
 | `prep.c4`<br>12 KB → 537 B | <img src="images/shooter3d/prep.png" width="50" height="50"> | `proj1.c4`<br>538 KB → 14 KB | <img src="images/shooter3d/proj1.png" width="50" height="50"> |
 | `proj2.c4`<br>538 KB → 14 KB | <img src="images/shooter3d/proj2.png" width="50" height="50"> | `proj3.c4`<br>538 KB → 14 KB | <img src="images/shooter3d/proj3.png" width="50" height="50"> |
+| `fan.c4`<br>19 KB → 790 B | <img src="images/shooter3d/fan.png" width="50" height="50"> | `rays.c4`<br>1.8 MB → 39 KB | <img src="images/shooter3d/rays.png" width="50" height="50"> |
 | `shot.c4`<br>90 KB → 2.1 KB | <img src="images/shooter3d/shot.png" width="50" height="50"> | `danger.c4`<br>1.2 MB → 23 KB | <img src="images/shooter3d/danger.png" width="50" height="50"> |
 | `spr1.c4`<br>52 KB → 2.1 KB | <img src="images/shooter3d/spr1.png" width="50" height="50"> | `spr2.c4`<br>48 KB → 2.1 KB | <img src="images/shooter3d/spr2.png" width="50" height="50"> |
-| `spr3.c4`<br>46 KB → 2.0 KB | <img src="images/shooter3d/spr3.png" width="50" height="50"> | | |
+| `spr3.c4`<br>46 KB → 2.0 KB | <img src="images/shooter3d/spr3.png" width="50" height="50"> | `screen_color.c4`<br>102 KB → 3.9 KB | <img src="images/shooter3d/screen_color.png" width="50" height="50"> |
+| `screen_shade.c4`<br>89 KB → 3.2 KB | <img src="images/shooter3d/screen_shade.png" width="50" height="50"> | `screen_ascii.c4`<br>74 KB → 2.9 KB | <img src="images/shooter3d/screen_ascii.png" width="50" height="50"> |
