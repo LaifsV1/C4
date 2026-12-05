@@ -1,5 +1,5 @@
-RAY CASTER SCREEN
-                                                          ray caster stage 3 of 3: draws each column with terminal cursor codes
+RAY CASTER SCREEN ASCII
+                                                          ray caster stage 3 of 3: draws each column in characters with terminal cursor codes
 >++++++++++++++++++++++++++++.++++++++++++++++++++++++++  clear the screen
 ++++++++++++++++++++++++++++++++++++++.-----------------
 ------------------------.++++++++++++++++++++++++.------
@@ -9,7 +9,7 @@ RAY CASTER SCREEN
 [-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>]]  column 0: count distance units and remember which way the last wall faced
 >[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[
@@ -418,7 +418,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 1: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[
@@ -825,7 +825,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 2: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>-
@@ -1231,7 +1231,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 3: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-
@@ -1635,7 +1635,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 4: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-
@@ -2037,7 +2037,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 5: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[-
@@ -2438,7 +2438,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 6: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[->>->>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->
@@ -2837,7 +2837,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 7: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 >>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[
@@ -3235,7 +3235,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 8: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>
 ->>[-[-[->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[
@@ -3631,7 +3631,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 9: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->
 >[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[
@@ -4044,7 +4044,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 10: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[
 -[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->
@@ -4455,7 +4455,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 11: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[
 -[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>-
@@ -4866,7 +4866,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 12: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[
 ->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>
@@ -5277,7 +5277,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 13: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->
 >->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-
@@ -5688,7 +5688,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 14: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->
 >->>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-
@@ -6099,7 +6099,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 15: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>-
 >>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-
@@ -6510,7 +6510,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 16: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>
 [-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[-
@@ -6921,7 +6921,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 17: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>
 [-[-[->>->>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[-[-
@@ -7332,7 +7332,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 18: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-
 [-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>
@@ -7743,7 +7743,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 19: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-
 [->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->
@@ -8156,7 +8156,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 20: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[-
 [->>->>[-[-[->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[-[->>->
@@ -8567,7 +8567,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 21: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-[-
 >>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[
@@ -8976,7 +8976,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 22: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[-[-
 >>->>[-[-[->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[-[->>->>[
@@ -9385,7 +9385,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 23: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[-[-
 >>->>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[
@@ -9794,7 +9794,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 24: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-[->>
 ->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[
@@ -10203,7 +10203,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 25: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-[->>
 ->>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[
@@ -10612,7 +10612,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 26: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[-[->>
 ->>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[
@@ -11021,7 +11021,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 27: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[->>->
 >[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[
@@ -11430,7 +11430,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 28: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[->>->
 >[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[
@@ -11839,7 +11839,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 29: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-[->>->
 >[-[-[->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[-[->>->>[-[-[
@@ -12252,7 +12252,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 30: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-[->>->
 >[-[-[->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[
@@ -12663,7 +12663,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 31: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-[->>->
 >[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[
@@ -13072,7 +13072,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 32: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-[->>->
 >[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[
@@ -13480,7 +13480,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 33: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-[->>->
 >[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[
@@ -13888,7 +13888,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 34: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-[->>->
 >[-[-[->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[
@@ -14296,7 +14296,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 35: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-[->>->
 >[-[-[->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[-[->>->>[-[-[
@@ -14704,7 +14704,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 36: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[->>->
 >[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[
@@ -15112,7 +15112,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 37: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[->>->
 >[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[
@@ -15520,7 +15520,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 38: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[-[->>
 ->>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[
@@ -15928,7 +15928,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 39: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-[->>
 ->>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[
@@ -16341,7 +16341,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 40: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-[->>
 ->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[
@@ -16752,7 +16752,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 41: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[-[-
 >>->>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[
@@ -17161,7 +17161,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 42: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[-[-
 >>->>[-[-[->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[-[->>->>[
@@ -17569,7 +17569,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 43: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-[-
 >>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[
@@ -17975,7 +17975,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 44: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[-
 [->>->>[-[-[->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[-[->>->
@@ -18381,7 +18381,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 45: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->>->>[-[-
 [->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->
@@ -18787,7 +18787,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 46: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>[-
 [-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>
@@ -19193,7 +19193,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 47: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>
 [-[-[->>->>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[-[-
@@ -19599,7 +19599,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 48: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>->>
 [-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[-
@@ -20005,7 +20005,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 49: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->>-
 >>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-
@@ -20418,7 +20418,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 50: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[->
 >->>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-
@@ -20829,7 +20829,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 51: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[->
 >->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-
@@ -21238,7 +21238,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 52: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[-[
 ->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>
@@ -21646,7 +21646,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 53: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[-[
 -[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>-
@@ -22052,7 +22052,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 54: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->>[
 -[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->
@@ -22456,7 +22456,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 55: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>->
 >[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[
@@ -22860,7 +22860,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 56: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[->>
 ->>[-[-[->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[
@@ -23264,7 +23264,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 57: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 >>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[
@@ -23668,7 +23668,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 58: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[->>->>[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->
@@ -24071,7 +24071,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 59: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[-
@@ -24483,7 +24483,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 60: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[->>->>[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-
@@ -24893,7 +24893,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 61: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-
@@ -25301,7 +25301,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 62: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[->>->>[-[-[->>->>[-[-[-[->>->>[-[-[-[->>-
@@ -25708,7 +25708,7 @@ RAY CASTER SCREEN
 >>,-[>>[-]+>>[->>>+>[->>+>>[->>->->[->>+>>>]>[>>>]]>[>>>  column 63: count distance units and remember which way the last wall faced
 ]]>[>>>]]>[>>>]>>>[-],-]
 ,[->>>->]>>>+>,-[[-]>>>+>,-]                              subtract u and add the units of the last part
->+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the character and half height
+>+++++++++++++++++++++++++>>[-[-[-[-[-[-[-[-[-[-[-[-[-[-  wall height from the distance then the wall look and half height
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-[-
 [-[-[-[-[-[-[-[-[->>->>[-[-[-[->>->>[-[-[-[->>->>[-[-[-[
