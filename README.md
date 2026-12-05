@@ -339,8 +339,8 @@ The programs as images, one pixel per command:
 ## Sample Program: 3D Maze
 The programs in `raycaster/` draw a maze in 3D like Wolfenstein 3D: each
 screen column casts a ray that steps from grid line to grid line until it
-hits a wall. Tap `w` and `s` to step and `a` and `d` to turn, about half a
-second per step with a native build, in a terminal of at least 64 by 25.
+hits a wall. Tap `w` and `s` to step and `a` and `d` to turn, about a third
+of a second per step with a native build, in a terminal of at least 64 by 25.
 Press Ctrl+C to quit:
 
     stty -icanon -echo
