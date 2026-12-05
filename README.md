@@ -98,6 +98,7 @@ Sample programs in `/programs`:
     rule110.c4           runs the Rule 110 cellular automaton, see below
     dragon.c4            prints the dragon curve as an SVG image
     quadratic_family/    draws the Mandelbrot and Julia sets as SVG images, see below
+    raycaster/           walks a 3D maze in the terminal, see below
 
 For example:
 
@@ -334,3 +335,39 @@ The programs as images, one pixel per command:
 | `rabbit.c4`<br>977 B → 170 B | <img src="images/quadratic_family/rabbit.png" width="50" height="50"> | `step2.c4`<br>2.2 KB → 290 B | <img src="images/quadratic_family/step2.png" width="50" height="50"> |
 | `san_marco.c4`<br>893 B → 174 B | <img src="images/quadratic_family/san_marco.png" width="50" height="50"> | `step3.c4`<br>1.7 KB → 244 B | <img src="images/quadratic_family/step3.png" width="50" height="50"> |
 | `dendrite.c4`<br>999 B → 169 B | <img src="images/quadratic_family/dendrite.png" width="50" height="50"> | `svg.c4`<br>173 KB → 4.8 KB | <img src="images/quadratic_family/svg.png" width="50" height="50"> |
+
+## Sample Program: 3D Maze
+The programs in `raycaster/` draw a maze in 3D like Wolfenstein 3D: each
+screen column casts a ray that steps from grid line to grid line until it
+hits a wall. Tap `w` and `s` to step and `a` and `d` to turn, about half a
+second per step with a native build, in a terminal of at least 64 by 25.
+Press Ctrl+C to quit:
+
+    stty -icanon -echo
+    ./c4 game.c4 | ./c4 unpack.c4 | ./c4 fan.c4 | ./c4 rays.c4 | ./c4 screen.c4
+    stty sane
+
+    ############
+    ##############
+    ###############
+    #################
+    ##################*
+    ##################**                         *==================
+    ##################****                     ***==================
+    ##################*****+                 +****==================
+    ##################*****+++             +++****==================
+    ##################*****++++-         -++++****==================
+    ##################*****++++--........-++++****==================
+    ##################*****++++--........-++++****==================
+    ##################*****++++--........-++++****==================
+    ##################*****++++--........-++++****==================
+    ##################*****++++-.........-++++****==================
+    ##################*****+++.............+++****==================
+    ##################*****+.................+****==================
+    ##################****.....................***==================
+    ##################**.........................*==================
+    ##################*.............................................
+    #################...............................................
+    ###############.................................................
+    ##############..................................................
+    ############....................................................
