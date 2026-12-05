@@ -99,6 +99,7 @@ Sample programs in `/programs`:
     dragon.c4            prints the dragon curve as an SVG image
     quadratic_family/    draws the Mandelbrot and Julia sets as SVG images, see below
     raycaster/           walks a 3D maze in the terminal, see below
+    shooter3d/           shoots drones in the 3D maze, see below
 
 For example:
 
@@ -345,3 +346,22 @@ The last program picks the look: `screen_color.c4`, `screen_shade.c4` or
 | `screen_color.c4` | `screen_shade.c4` | `screen_ascii.c4` |
 |---|---|---|
 | <img src="images/raycaster/color.gif" width="256"> | <img src="images/raycaster/shade.gif" width="256"> | <img src="images/raycaster/ascii.gif" width="256"> |
+
+## Sample Program: 3D Shooter
+The programs in `shooter3d/` add three drones to the maze. Tap `w` and `s`
+to step, `a` and `d` to turn and `f` to fire at the drone in the middle of
+the screen. A drone that can see you counts your steps: on the third its
+eye grows (and turns yellow in colour), and on the fourth it hits you unless
+you shoot it first. Turning and firing are safe, and leaving its sight
+resets the count. Shoot all three to win. It takes about a fifth of a second
+per key with a native build. Press Ctrl+C to quit:
+
+    stty -icanon -echo
+    ./c4 game.c4 | ./c4 unpack.c4 | ./c4 prep.c4 | ./c4 proj1.c4 | ./c4 proj2.c4 | ./c4 proj3.c4 | ./c4 fan.c4 | ./c4 rays.c4 | ./c4 shot.c4 | ./c4 danger.c4 | ./c4 spr1.c4 | ./c4 spr2.c4 | ./c4 spr3.c4 | ./c4 screen_color.c4
+    stty sane
+
+As in the maze, the last program picks the look.
+
+| Winning | Losing |
+|---|---|
+| <img src="images/shooter3d/win.gif" width="256"> | <img src="images/shooter3d/lose.gif" width="256"> |
