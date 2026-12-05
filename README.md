@@ -298,24 +298,7 @@ value into its four counters, and that is much slower. The pipe instead
 carries each point's values from one program to the next, like a
 conveyor belt. With a native build this takes about a minute:
 
-    ./c4 mandelbrot.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 |
-    ./c4 svg.c4 > mandelbrot.svg
+    ./c4 mandelbrot.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 step1.c4 | ./c4 step2.c4 | ./c4 step3.c4 | ./c4 svg.c4 > mandelbrot.svg
 
 `mandelbrot.c4` gives each point its own c and starts z at 0. The Julia
 sets use one c for every point and start z at the point: replace
