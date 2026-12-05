@@ -347,6 +347,15 @@ The last program picks the look: `screen_color.c4`, `screen_shade.c4` or
 |---|---|---|
 | <img src="images/raycaster/color.gif" width="256"> | <img src="images/raycaster/shade.gif" width="256"> | <img src="images/raycaster/ascii.gif" width="256"> |
 
+The programs as images, one pixel per command:
+
+| Program | Image | Program | Image |
+|---|---|---|---|
+| `game.c4`<br>1.5 MB → 24 KB | <img src="images/raycaster/game.png" width="50" height="50"> | `unpack.c4`<br>187 KB → 2.6 KB | <img src="images/raycaster/unpack.png" width="50" height="50"> |
+| `fan.c4`<br>14 KB → 618 B | <img src="images/raycaster/fan.png" width="50" height="50"> | `rays.c4`<br>1.8 MB → 40 KB | <img src="images/raycaster/rays.png" width="50" height="50"> |
+| `screen_color.c4`<br>38 KB → 1.5 KB | <img src="images/raycaster/screen_color.png" width="50" height="50"> | `screen_shade.c4`<br>34 KB → 1.4 KB | <img src="images/raycaster/screen_shade.png" width="50" height="50"> |
+| `screen_ascii.c4`<br>34 KB → 1.4 KB | <img src="images/raycaster/screen_ascii.png" width="50" height="50"> | | |
+
 ## Sample Program: 3D Shooter
 The programs in `shooter3d/` add three drones to the maze. Tap `w` and `s`
 to step, `a` and `d` to turn and `f` to fire at the drone in the middle of
@@ -367,3 +376,13 @@ As in the maze, the last program picks the look.
 | `screen_color.c4` | <img src="images/shooter3d/win_color.gif" width="256"> | <img src="images/shooter3d/lose_color.gif" width="256"> |
 | `screen_shade.c4` | <img src="images/shooter3d/win_shade.gif" width="256"> | <img src="images/shooter3d/lose_shade.gif" width="256"> |
 | `screen_ascii.c4` | <img src="images/shooter3d/win_ascii.gif" width="256"> | <img src="images/shooter3d/lose_ascii.gif" width="256"> |
+
+The programs it adds to the maze, as images:
+
+| Program | Image | Program | Image |
+|---|---|---|---|
+| `prep.c4`<br>12 KB → 537 B | <img src="images/shooter3d/prep.png" width="50" height="50"> | `proj1.c4`<br>538 KB → 14 KB | <img src="images/shooter3d/proj1.png" width="50" height="50"> |
+| `proj2.c4`<br>538 KB → 14 KB | <img src="images/shooter3d/proj2.png" width="50" height="50"> | `proj3.c4`<br>538 KB → 14 KB | <img src="images/shooter3d/proj3.png" width="50" height="50"> |
+| `shot.c4`<br>90 KB → 2.1 KB | <img src="images/shooter3d/shot.png" width="50" height="50"> | `danger.c4`<br>1.2 MB → 23 KB | <img src="images/shooter3d/danger.png" width="50" height="50"> |
+| `spr1.c4`<br>52 KB → 2.1 KB | <img src="images/shooter3d/spr1.png" width="50" height="50"> | `spr2.c4`<br>48 KB → 2.1 KB | <img src="images/shooter3d/spr2.png" width="50" height="50"> |
+| `spr3.c4`<br>46 KB → 2.0 KB | <img src="images/shooter3d/spr3.png" width="50" height="50"> | | |
