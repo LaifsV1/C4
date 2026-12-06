@@ -1,6 +1,6 @@
 # C4: A 4-Counter Machine Language
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24874960.svg)](https://doi.org/10.5281/zenodo.24874960)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24874959.svg)](https://doi.org/10.5281/zenodo.24874959)
 
 Here is an interpreter (or emulator) for a 4-counter machine language I
 call `C4`. It's based on [BF](https://en.wikipedia.org/wiki/Brainfuck) syntax. The interpreter is written in OCaml.
