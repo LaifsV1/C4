@@ -94,6 +94,7 @@ Sample programs in `/programs`:
     parens.c4            prints yes if the parentheses are balanced, no if not
     palindrome.c4        prints yes if a line is a palindrome, no if not
     tictactoe.c4         plays tic-tac-toe: type a cell from 1 to 9 and press Enter
+    quine.c4             prints its own source code
     sierpinski_ascii.c4  draws the Sierpinski triangle
     grid.c4              prints the points for mandelbrot_ascii.c4 and tricorn_ascii.c4 to draw
     mandelbrot_ascii.c4  draws the Mandelbrot set, see below
@@ -110,6 +111,8 @@ For example:
     1000
     $ echo 'Hello, World!' | ./c4 rot13.c4
     Uryyb, Jbeyq!
+    $ ./c4 quine.c4 | cmp - quine.c4 && echo same
+    same
 
 With a native build, most programs take 5 seconds (`wc_c.c4`) to a
 minute (`dos2unix.c4`) per megabyte of input. `sum.c4` takes about half
