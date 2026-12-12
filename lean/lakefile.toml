@@ -1,0 +1,18 @@
+name = "C4"
+version = "0.1.0"
+defaultTargets = ["C4"]
+
+# The formalisation and checkers, compiled to native code (the proofs run them).
+[[lean_lib]]
+name = "C4Core"
+roots = ["C4.Semantics", "C4.Basic", "C4.Zipper", "C4.Abstract", "C4.BusyBeaver",
+         "C4.Symbolic", "C4.Bouncer", "C4.Finder", "C4.Check"]
+precompileModules = true
+
+# The busy beaver theorems.
+[[lean_lib]]
+name = "C4"
+
+[[lean_exe]]
+name = "finder-test"
+root = "tools.FinderTest"
