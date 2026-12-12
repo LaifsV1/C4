@@ -395,3 +395,19 @@ The programs as images, one pixel per command:
 | `spr1.c4`<br>52 KB → 2.1 KB | <img src="images/shooter3d/spr1.png" width="50" height="50"> | `spr2.c4`<br>48 KB → 2.1 KB | <img src="images/shooter3d/spr2.png" width="50" height="50"> |
 | `spr3.c4`<br>46 KB → 2.0 KB | <img src="images/shooter3d/spr3.png" width="50" height="50"> | `screen_color.c4`<br>102 KB → 3.9 KB | <img src="images/shooter3d/screen_color.png" width="50" height="50"> |
 | `screen_shade.c4`<br>89 KB → 3.2 KB | <img src="images/shooter3d/screen_shade.png" width="50" height="50"> | `screen_ascii.c4`<br>74 KB → 2.9 KB | <img src="images/shooter3d/screen_ascii.png" width="50" height="50"> |
+
+## Properties of C4
+Busy beaver: BB(n) is the most steps a halting program with n commands can
+take (no I/O, matched brackets, all counters starting at 0). Values up to
+n = 15 are proved in Lean (see [lean/](lean/)). Values for 16 and 17 were
+computed by checking every program with our own non-halting provers, and
+18 is a lower bound. Details and method are in
+[docs/busy_beaver.md](docs/busy_beaver.md).
+
+| n | 1–4 | 5 | 10 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BB(n) | n | 8 | 30 | 42 | 101 | 266 | 279 | 1,633 | 18,796 | ≥ 5,983,244 |
+
+The size-18 champion, `+[>++[->+++>-]+>>]`, grows a counter by about 3/2
+per round until a remainder check fails, like the Collatz problem. 17
+programs of size 18 are still unresolved.
