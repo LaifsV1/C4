@@ -2,9 +2,12 @@
 
 This records what we computed about C4's busy beaver function, how the
 non-halting proofs work, what is still open, and what was hard along the way.
-BB(1) to BB(17) are proved in Lean (see [`lean/`](../lean/)). The size-18
-lower bound and the open programs come from our own C and Python provers,
-whose soundness is argued below but not machine-checked (see [Trust](#trust)).
+BB(1) to BB(17) are proved in Lean; the table of theorems is in
+[busy_beaver_proofs.md](busy_beaver_proofs.md), and so is the size-18 lower
+bound. Everything else here, including the program counts, the Σ values, the
+open size-18 programs and the all-strings variant, comes from an earlier search
+in C and Python. That search's soundness is argued below but not machine-checked
+(see [Trust](#trust)), and its code is not in the repository.
 
 ## Definition
 
@@ -55,8 +58,8 @@ Two variants:
 | 17 | 29,323,149,825 | 23,055,674,234 | 6,267,475,591 | 0 | 18,796 | `++>+[[->]>+++++>]` | 3,180 |
 | 18 | 135,700,543,190 | 105,879,341,571 | 29,821,201,602 | 17 | ≥ 5,983,244 | `+[>++[->+++>-]+>>]` | ≥ 332,440 |
 
-- **Sizes 1 to 17:** every program is classified, so these values are exact
-  (subject to [Trust](#trust)).
+- **Sizes 1 to 17:** every program is classified, so these values are exact.
+  They are proved in Lean ([busy_beaver_proofs.md](busy_beaver_proofs.md)).
 - **Size 18:** 17 programs are still open, so the values are lower bounds.
 - **Checked against the real interpreter:** every champion's step count was
   re-run with a copy of `src/C4.ml` instrumented to count transitions.
@@ -82,7 +85,7 @@ brackets pay off from size 11, where the champion is 60 steps against 36.
 Every program goes through a pipeline. A program reaches a stage only if the
 earlier stages left it undecided.
 
-### 1. Exhaustive search in C (`bb3.c`)
+### 1. Exhaustive search in C
 
 - **Enumeration:** all programs of size n are generated with OpenMP (24
   threads). Size 18 has 1.4×10¹¹ programs and took 12 minutes.
@@ -109,7 +112,7 @@ earlier stages left it undecided.
   - **What it catches:** most programs that end in `+]`, where a loop test
     right after an increment can never see zero.
 
-### 2. Inductive provers in Python (`induct2.py`, `prover.py`, `multi.py`, `residues.py`)
+### 2. Inductive provers in Python
 
 What's left are bouncers: counters grow forever, but the loop structure
 changes with their size, so no state ever repeats or simply shifts. The idea
@@ -148,13 +151,13 @@ symbolic execution.
 
 Three generalizations were needed:
 
-- **`multi.py`, several parameters:** counters affine in (x, y) or (x, y, z)
+- **Several parameters:** counters affine in (x, y) or (x, y, z)
   on a box x ≥ X0, y ≥ Y0. This proves Pell-like programs such as
   `+[->++[>++>>]>-]`, whose phase values 17, 41, 99, 239, 577, … follow
   x(n+1) = 2x(n) + x(n−1). The map is (x, y) → (29x + 12y + 8, 12x + 5y + 4).
   Components that are affine in another one, such as a counter that always
   equals x − 1, are tied to it rather than given their own parameter.
-- **`residues.py`, residue classes:** see
+- **Residue classes:** see
   [Collatz-like programs](#collatz-like-programs).
 - **Restart loops:** an unmatched `]` jumps to position 0, so position 0 is
   treated as a loop head. This is still incomplete.
@@ -177,32 +180,8 @@ evidence of non-halting:
 - **Proved holdouts:** every proved holdout of sizes 16 and 17 still ran
   after 3×10⁸ steps.
 
-**Lean.** Sizes 1 to 17 are machine-checked (`lean/`):
-
-- **Semantics:** C4's semantics are transcribed from `src/C4.ml`.
-- **Enumeration:** a generator of every balanced program is proved complete.
-- **Checks:** each program is either run to its halt, or proved non-halting
-  in one of two ways, each with a proved checker:
-  - **abstract interpretation:** counters tracked as 0 to K, or "more than K";
-  - **inductive certificates:** the method above, rebuilt in Lean. The
-    patterns can have two parameters or come in residue-class families, and
-    loop acceleration is proved by induction on the iteration count.
-- **What's trusted:** the certificates come from an unverified Lean port of
-  the finder; only the checkers are trusted. The per-program checks run as
-  compiled code (`native_decide`, which trusts Lean's compiler), and the
-  transcription of the interpreter isn't machine-checked.
-
-Proved reductions skip most programs:
-
-- **Non-halting prefixes:** a prefix that never halts settles every program
-  starting with it.
-- **Trailing `+`, `-` or `>`:** the program is covered by the value one size
-  smaller.
-- **Leading `-`, `>` or `[`:** the program runs one step longer than a smaller
-  program, so only programs starting with `+` are checked.
-
-A shifted-cycle checker settles most non-halting programs cheaply. Size 17
-takes about 12 minutes on 8 cores.
+**Lean.** Sizes 1 to 17 are machine-checked, with the method above rebuilt in
+Lean and proved sound. See [busy_beaver_proofs.md](busy_beaver_proofs.md).
 
 ## Collatz-like programs
 
@@ -296,20 +275,11 @@ patterns, rather than new ideas. The 3/2 map is the exception.
 
 - **Exact BB(18):** settle the 17 open programs. Most need stronger
   guessers; the 3/2 map may be a real "cryptid".
-- **Formal certificates:** certify the deciders' results in Lean.
+- **Formal certificates for size 18:** the Lean proofs stop at 17. Size 18
+  needs the open programs settled first.
 - **All-strings variant:** finish size 13 and go further. Restart loops make
   this variant stronger.
 - **Smallest cryptid:** find the smallest C4 program that encodes a known
   open problem, such as Hydra or the 5n+1 problem.
 - **Comparisons:** compute BB for other counter-machine models, such as
   Brainfuck with unbounded cells and a saturating `-`.
-
-## Files
-
-The search code is in the session scratchpad (`bb/`), not in the repository:
-
-- `bb3.c`, `bb4.c`: balanced search, with verification and dump modes.
-- `bbu.c`: all-strings search (run with `ALL=1`).
-- `trace.py`, `induct2.py`, `prover.py`, `multi.py`, `residues.py`: provers.
-- `drive.py`, `drive2.py`, `negctl.py`: drivers and negative controls.
-- `hold_*.txt`, `open_18.txt`: holdouts and open programs.
