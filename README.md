@@ -410,3 +410,19 @@ The size-18 champion, `++[>++[->+++>-]>>]`, grows a counter by about 3/2
 per round until a remainder check fails, like the Collatz problem. Its run
 is too long to simulate, but Lean proves its step count by jumping over the
 inner loop. 16 programs of size 18 are still unresolved.
+
+Shortest programs: starting with x in r1 (and y in r2), these are the
+shortest programs that leave the answer in a counter. Every shorter program
+was ruled out by an exhaustive search: on some input from 0 to 9 (0 to 4
+for x and y), it halts with a wrong answer or provably never halts.
+
+| computes | program | size | answer in |
+|---|---|---|---|
+| 1 if x ≠ 0, else 0 | `[>]+` | 4 | r2 |
+| 1 if x = 0, else 0 | `[>]>+` | 5 | r2 |
+| x + y | `[->+>>>]` | 8 | r2 |
+| 2x | `[->++>>>]` | 9 | r2 |
+| x − y, or 0 if y > x | `+[[->]>>]` | 9 | r1 |
+| 3x | `[->+++>>>]` | 10 | r2 |
+| x div 2 | `-[-->+>>>]` | 10 | r2 |
+| x mod 2 | `[[->>]+>>]` | 10 | r3 |
