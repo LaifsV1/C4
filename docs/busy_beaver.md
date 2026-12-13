@@ -4,7 +4,8 @@ This records what we computed about C4's busy beaver function, how the
 non-halting proofs work, what is still open, and what was hard along the way.
 BB(1) to BB(17) are proved in Lean; the table of theorems is in
 [busy_beaver_proofs.md](busy_beaver_proofs.md), and so is the size-18 lower
-bound. Everything else here, including the program counts, the Σ values, the
+bound of 433,988,378,195,796. Everything else here, including the program
+counts, the Σ values, the
 open size-18 programs and the all-strings variant, comes from an earlier search
 in C and Python. That search's soundness is argued below but not machine-checked
 (see [Trust](#trust)), and its code is not in the repository.
@@ -56,11 +57,11 @@ Two variants:
 | 15 | 1,387,247,580 | 1,109,518,888 | 277,728,692 | 0 | 279 | `+[>++>+[->]->>]` | 21 |
 | 16 | 6,363,044,315 | 5,044,386,773 | 1,318,657,542 | 0 | 1,633 | `+[>++++>+[->]>>]` | 180 |
 | 17 | 29,323,149,825 | 23,055,674,234 | 6,267,475,591 | 0 | 18,796 | `++>+[[->]>+++++>]` | 3,180 |
-| 18 | 135,700,543,190 | 105,879,341,571 | 29,821,201,602 | 17 | ≥ 5,983,244 | `+[>++[->+++>-]+>>]` | ≥ 332,440 |
+| 18 | 135,700,543,190 | 105,879,341,572 | 29,821,201,602 | 16 | ≥ 433,988,378,195,796 | `++[>++[->+++>-]>>]` | ≥ 24,110,465,455,386 |
 
 - **Sizes 1 to 17:** every program is classified, so these values are exact.
   They are proved in Lean ([busy_beaver_proofs.md](busy_beaver_proofs.md)).
-- **Size 18:** 17 programs are still open, so the values are lower bounds.
+- **Size 18:** 16 programs are still open, so the values are lower bounds.
 - **Checked against the real interpreter:** every champion's step count was
   re-run with a copy of `src/C4.ml` instrumented to count transitions.
 - **Σ champions:** the Σ(15) champion is `+>+[++++[>-]>>]`. Σ(16) is held by
@@ -201,7 +202,7 @@ follow a rule that depends on residues. Small C4 programs reach this quickly:
   - Here the residue sequence is a fixed cycle (1 → 2 → 2 → 1), so a closed
     set of three patterns 3y + c proves it. Each pattern maps into the set
     with y growing.
-- **The size-18 champion** `+[>++[->+++>-]+>>]` halts after 5,983,244 steps.
+- **The former size-18 champion** `+[>++[->+++>-]+>>]` halts after 5,983,244 steps.
   - Each round multiplies a counter by about 3/2: 1, 10, 16, 25, 40, 64, 97,
     145, 220, 334, 502, …, 221,623. The small corrections depend on residues,
     and the run stops when one of them fails.
@@ -209,18 +210,33 @@ follow a rule that depends on residues. Small C4 programs reach this quickly:
     open problem.
   - The plain search missed it, because it runs longer than 10⁶ steps. It
     turned up only when the holdouts ran for 5×10⁹ steps.
-- **Its sibling** `++[>++[->+++>-]>>]` is one of the 17 open programs. It
-  follows the same 3/2 rule and hasn't halted after 5×10⁹ steps. Proving it
-  never halts, or finding where it does, may be as hard as Hydra.
+- **Its sibling** `++[>++[->+++>-]>>]` is the size-18 champion. It follows
+  the same 3/2 rule and halts after 433,988,378,195,796 steps, far beyond
+  what can be run step by step.
+  - At the outer loop head the counters are (a, x, 0, y). Let k be the
+    first k ≥ 1 with k odd and k ≥ y, or k even and k ≥ x + 2. An odd k
+    gives (x + 2 − k, 3(k+1)/2, 0, a + 3(k−1)/2), an even k gives
+    (y − k, a + 3k/2, 0, 3k/2), and the round takes 9k + 7 steps. The run
+    halts when the new first counter is 0.
+  - From (2, 0, 0, 0) the largest counter goes 2, 3, 6, 9, 15, 24, 36, 54,
+    84, 129, 192, 289, …, and the run halts in round 73.
+  - It halts for a structural reason. The first counter is reset every
+    round and stays between 1 and 4, so each round has a roughly fixed
+    chance of halting. In bbchallenge's Antihydra the matching counter
+    drifts upward, which is why nobody can tell whether it halts.
+  - Its step count is proved in Lean by jumping over pairs of inner-loop
+    passes (see [busy_beaver_proofs.md](busy_beaver_proofs.md)).
+  - It wasn't found by the search. Running the open programs for 5×10⁹
+    steps showed no halt, and the round formula above was worked out from
+    traces.
 
 ## Open programs (size 18)
 
-All 17 ran for 5×10⁹ steps without halting. They are grouped by how much
+All 16 ran for 5×10⁹ steps without halting. They are grouped by how much
 the largest counter grows from one round to the next.
 
 | growth per round | programs |
 |---|---|
-| ×1.5 (3/2 map, Hydra-like) | `++[>++[->+++>-]>>]` |
 | ×1.618 (golden ratio, Fibonacci-like) | `+[>++[>+>++>--]>-]` |
 | ×2 | `+>+[+++>[->++>]>>]`, `+[+>>>++[->++>]>>]` |
 | ×3 | `+[[>++++[->]>-]>>]`, `+[[>+++>[->]>-]>>]`, `+[>>>++[->+++>]>>]` |
@@ -229,7 +245,7 @@ the largest counter grows from one round to the next.
 | about ×1 (additive growth) | `+[+>++++[->>-]>+>]`, `+[+>+++>>[->>-]>>]`, `+[++>+++++[->>]>>]`, `+[++[+>]++[->]>>-]`, `+[++[+>]+>[->]>>-]`, `++[[-[->+>]>>]++>]` |
 
 Most look like they need a larger residue modulus, more parameters, or more
-patterns, rather than new ideas. The 3/2 map is the exception.
+patterns, rather than new ideas.
 
 ## Observations
 
@@ -237,7 +253,7 @@ patterns, rather than new ideas. The 3/2 map is the exception.
   that wastes steps, like `+++++[+--]` (one `+` and two `-` per pass). Real
   structure starts at size 13: a loop with a rotating inner scan `[->]`.
 - **Growth:** BB rises slowly to size 15 (279), then jumps: 1,633, 18,796 and
-  at least 5,983,244. That's the same early explosion as Turing-machine busy
+  at least 433,988,378,195,796. That's the same early explosion as Turing-machine busy
   beavers, where 4 states give 107 steps and 5 give 47,176,870.
 - **Rotation:** `>` only rotates forward, so a loop body whose net rotation
   isn't a multiple of 4 tests a different counter on each pass. Almost every
@@ -273,13 +289,15 @@ patterns, rather than new ideas. The 3/2 map is the exception.
 
 ## Open questions
 
-- **Exact BB(18):** settle the 17 open programs. Most need stronger
-  guessers; the 3/2 map may be a real "cryptid".
+- **Exact BB(18):** settle the 16 open programs. Most look like they need
+  stronger guessers. Then prove the champion's run in Lean.
 - **Formal certificates for size 18:** the Lean proofs stop at 17. Size 18
   needs the open programs settled first.
 - **All-strings variant:** finish size 13 and go further. Restart loops make
   this variant stronger.
 - **Smallest cryptid:** find the smallest C4 program that encodes a known
-  open problem, such as Hydra or the 5n+1 problem.
+  open problem, such as Antihydra or the 5n+1 problem. No size-18 program
+  is known to be one. A 3/2 map isn't enough on its own: the program also
+  needs a counter that drifts, as Antihydra has.
 - **Comparisons:** compute BB for other counter-machine models, such as
   Brainfuck with unbounded cells and a saturating `-`.

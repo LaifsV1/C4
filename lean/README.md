@@ -37,7 +37,8 @@ minutes and size 17 about 12. To keep the machine responsive, use
 - `C4/Check.lean`: the per-program checks, the enumerators and `bbUpper_of_checkNF`.
 - `C4/Results*.lean`, `C4/BB*/`: the theorems `bb1` … `bb17`. Sizes 13 to 17 are split into
   chunks so that they build in parallel.
-- `C4/Lower.lean`: the lower bound BB(18) ≥ 5,983,244.
+- `C4/Lower.lean`: the lower bound BB(18) ≥ 433,988,378,195,796, by jumping over the
+  champion's inner loop.
 - `tools/gen_chunks.py`: writes `C4/Results<n>.lean` and the chunks in `C4/BB<n>/` for sizes
   14 and up.
 - `tools/FinderTest.lean`, `tools/Profile.lean`: native executables for trying the finder and

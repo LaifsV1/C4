@@ -399,13 +399,14 @@ The programs as images, one pixel per command:
 ## Properties of C4
 Busy beaver: BB(n) is the most steps a halting program with n commands can
 take (no I/O, matched brackets, all counters starting at 0). Values up to
-n = 17 are proved in Lean ([docs/busy_beaver_proofs.md](docs/busy_beaver_proofs.md)), and so
-is the lower bound for 18. How they were found is in [docs/busy_beaver.md](docs/busy_beaver.md).
+n = 17 are proved in Lean ([docs/busy_beaver_proofs.md](docs/busy_beaver_proofs.md)). For 18
+only a lower bound is known. How they were found is in [docs/busy_beaver.md](docs/busy_beaver.md).
 
 | n | 1–4 | 5 | 10 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| BB(n) | n | 8 | 30 | 42 | 101 | 266 | 279 | 1,633 | 18,796 | ≥ 5,983,244 |
+| BB(n) | n | 8 | 30 | 42 | 101 | 266 | 279 | 1,633 | 18,796 | ≥ 433,988,378,195,796 |
 
-The size-18 champion, `+[>++[->+++>-]+>>]`, grows a counter by about 3/2
-per round until a remainder check fails, like the Collatz problem. 17
-programs of size 18 are still unresolved.
+The size-18 champion, `++[>++[->+++>-]>>]`, grows a counter by about 3/2
+per round until a remainder check fails, like the Collatz problem. Its run
+is too long to simulate, but Lean proves its step count by jumping over the
+inner loop. 16 programs of size 18 are still unresolved.

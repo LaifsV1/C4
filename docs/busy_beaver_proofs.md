@@ -45,9 +45,18 @@ says that no halting program of size `n` takes more than `B` steps, and that one
 | 16 | 1,633 | `+[>++++>+[->]>>]` | 6,363,044,315 | `C4.bb16` | `Results16.lean` |
 | 17 | 18,796 | `++>+[[->]>+++++>]` | 29,323,149,825 | `C4.bb17` | `Results17.lean` |
 
-BB(18) is at least 5,983,244: `C4.bb18_lower` in `Lower.lean` proves that any `B` with
-`IsBB 18 B` is at least that, because `+[>++[->+++>-]+>>]` halts after exactly 5,983,244 steps.
-The exact value is open.
+BB(18) is at least 433,988,378,195,796: `C4.bb18_lower` in `Lower.lean` proves that any `B`
+with `IsBB 18 B` is at least that, because `++[>++[->+++>-]>>]` halts after exactly that many
+steps. That run is far too long to simulate, so the proof jumps over the inner loop:
+
+- Short runs between three points of the program (the outer `[`, the start of the inner loop
+  body and the outer `]`) are proved with the counters as variables.
+- Two passes of the inner loop `[->+++>-]` move the counters by a fixed amount, so by induction
+  `m` double passes take `18 m` steps and move them by `m` times that amount.
+- A small simulator strings these moves together, and each move is proved to agree with the
+  real machine. Running it takes about 150 moves and gives the step count.
+
+The exact value of BB(18) is open.
 
 The files are in `lean/C4/`. Sizes 13 to 17 are split into chunk files in `lean/C4/BB13/` to
 `lean/C4/BB17/` so that they build in parallel.
@@ -106,5 +115,5 @@ fail; it can't make a false theorem.
 - **The transcription of the interpreter.** `lean/C4/Semantics.lean` is copied by hand from
   `src/C4.ml`, line by line, with the same zipper, `seek` and handling of unmatched brackets.
   Nothing machine-checks that the two agree. As a test, the Lean step counts match an
-  instrumented copy of the interpreter on every program in the table and on the size-18
-  record holder (5,983,244 steps).
+  instrumented copy of the interpreter on every program in the table and on
+  `+[>++[->+++>-]+>>]` (5,983,244 steps). The size-18 champion runs too long for that check.
