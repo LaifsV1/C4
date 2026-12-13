@@ -1,4 +1,5 @@
 import C4.Check
+import C4.Results14
 import C4.BB15.c_III
 import C4.BB15.c_DII
 import C4.BB15.c_NII
@@ -79,53 +80,53 @@ set_option maxHeartbeats 0
 namespace C4
 open Cmd BB15
 
-theorem bb15_c_JT : allProgs (checkProg2 279 8 100000) 13 0 [J, T] = true := by
-  rw [allProgs]; simp [c_IJT, c_DJT, c_NJT, c_TJT]
-theorem bb15_c_TT : allProgs (checkProg2 279 8 100000) 13 2 [T, T] = true := by
-  rw [allProgs]; simp [c_ITT, c_DTT, c_NTT, c_TTT, c_JTT]
-theorem bb15_c_NT : allProgs (checkProg2 279 8 100000) 13 1 [N, T] = true := by
-  rw [allProgs]; simp [c_INT, c_DNT, c_NNT, c_TNT, c_JNT]
-theorem bb15_c_DT : allProgs (checkProg2 279 8 100000) 13 1 [D, T] = true := by
-  rw [allProgs]; simp [c_IDT, c_DDT, c_NDT, c_TDT, c_JDT]
-theorem bb15_c_IT : allProgs (checkProg2 279 8 100000) 13 1 [I, T] = true := by
-  rw [allProgs]; simp [c_IIT, c_DIT, c_NIT, c_TIT, c_JIT]
-theorem bb15_c_T : allProgs (checkProg2 279 8 100000) 14 1 [T] = true := by
-  rw [allProgs]; simp [bb15_c_IT, bb15_c_DT, bb15_c_NT, bb15_c_TT, bb15_c_JT]
-theorem bb15_c_TN : allProgs (checkProg2 279 8 100000) 13 1 [T, N] = true := by
-  rw [allProgs]; simp [c_ITN, c_DTN, c_NTN, c_TTN, c_JTN]
-theorem bb15_c_NN : allProgs (checkProg2 279 8 100000) 13 0 [N, N] = true := by
-  rw [allProgs]; simp [c_INN, c_DNN, c_NNN, c_TNN]
-theorem bb15_c_DN : allProgs (checkProg2 279 8 100000) 13 0 [D, N] = true := by
-  rw [allProgs]; simp [c_IDN, c_DDN, c_NDN, c_TDN]
-theorem bb15_c_IN : allProgs (checkProg2 279 8 100000) 13 0 [I, N] = true := by
-  rw [allProgs]; simp [c_IIN, c_DIN, c_NIN, c_TIN]
-theorem bb15_c_N : allProgs (checkProg2 279 8 100000) 14 0 [N] = true := by
-  rw [allProgs]; simp [bb15_c_IN, bb15_c_DN, bb15_c_NN, bb15_c_TN]
-theorem bb15_c_TD : allProgs (checkProg2 279 8 100000) 13 1 [T, D] = true := by
-  rw [allProgs]; simp [c_ITD, c_DTD, c_NTD, c_TTD, c_JTD]
-theorem bb15_c_ND : allProgs (checkProg2 279 8 100000) 13 0 [N, D] = true := by
-  rw [allProgs]; simp [c_IND, c_DND, c_NND, c_TND]
-theorem bb15_c_DD : allProgs (checkProg2 279 8 100000) 13 0 [D, D] = true := by
-  rw [allProgs]; simp [c_IDD, c_DDD, c_NDD, c_TDD]
-theorem bb15_c_ID : allProgs (checkProg2 279 8 100000) 13 0 [I, D] = true := by
-  rw [allProgs]; simp [c_IID, c_DID, c_NID, c_TID]
-theorem bb15_c_D : allProgs (checkProg2 279 8 100000) 14 0 [D] = true := by
-  rw [allProgs]; simp [bb15_c_ID, bb15_c_DD, bb15_c_ND, bb15_c_TD]
-theorem bb15_c_TI : allProgs (checkProg2 279 8 100000) 13 1 [T, I] = true := by
-  rw [allProgs]; simp [c_ITI, c_DTI, c_NTI, c_TTI, c_JTI]
-theorem bb15_c_NI : allProgs (checkProg2 279 8 100000) 13 0 [N, I] = true := by
-  rw [allProgs]; simp [c_INI, c_DNI, c_NNI, c_TNI]
-theorem bb15_c_DI : allProgs (checkProg2 279 8 100000) 13 0 [D, I] = true := by
-  rw [allProgs]; simp [c_IDI, c_DDI, c_NDI, c_TDI]
-theorem bb15_c_II : allProgs (checkProg2 279 8 100000) 13 0 [I, I] = true := by
-  rw [allProgs]; simp [c_III, c_DII, c_NII, c_TII]
-theorem bb15_c_I : allProgs (checkProg2 279 8 100000) 14 0 [I] = true := by
-  rw [allProgs]; simp [bb15_c_II, bb15_c_DI, bb15_c_NI, bb15_c_TI]
-theorem bb15_root : allProgs (checkProg2 279 8 100000) 15 0 [] = true := by
-  rw [allProgs]; simp [bb15_c_I, bb15_c_D, bb15_c_N, bb15_c_T]
+theorem bb15_c_JT : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 0 [J, T] = true :=
+  allProgsS_of_children (by decide) (by simp [c_IJT, c_DJT, c_NJT, c_TJT])
+theorem bb15_c_TT : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 2 [T, T] = true :=
+  allProgsS_of_children (by decide) (by simp [c_ITT, c_DTT, c_NTT, c_TTT, c_JTT])
+theorem bb15_c_NT : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 1 [N, T] = true :=
+  allProgsS_of_children (by decide) (by simp [c_INT, c_DNT, c_NNT, c_TNT, c_JNT])
+theorem bb15_c_DT : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 1 [D, T] = true :=
+  allProgsS_of_children (by decide) (by simp [c_IDT, c_DDT, c_NDT, c_TDT, c_JDT])
+theorem bb15_c_IT : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 1 [I, T] = true :=
+  allProgsS_of_children (by decide) (by simp [c_IIT, c_DIT, c_NIT, c_TIT, c_JIT])
+theorem bb15_c_T : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 14 1 [T] = true :=
+  allProgsS_of_children (by decide) (by simp [bb15_c_IT, bb15_c_DT, bb15_c_NT, bb15_c_TT, bb15_c_JT])
+theorem bb15_c_TN : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 1 [T, N] = true :=
+  allProgsS_of_children (by decide) (by simp [c_ITN, c_DTN, c_NTN, c_TTN, c_JTN])
+theorem bb15_c_NN : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 0 [N, N] = true :=
+  allProgsS_of_children (by decide) (by simp [c_INN, c_DNN, c_NNN, c_TNN])
+theorem bb15_c_DN : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 0 [D, N] = true :=
+  allProgsS_of_children (by decide) (by simp [c_IDN, c_DDN, c_NDN, c_TDN])
+theorem bb15_c_IN : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 0 [I, N] = true :=
+  allProgsS_of_children (by decide) (by simp [c_IIN, c_DIN, c_NIN, c_TIN])
+theorem bb15_c_N : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 14 0 [N] = true :=
+  allProgsS_of_children (by decide) (by simp [bb15_c_IN, bb15_c_DN, bb15_c_NN, bb15_c_TN])
+theorem bb15_c_TD : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 1 [T, D] = true :=
+  allProgsS_of_children (by decide) (by simp [c_ITD, c_DTD, c_NTD, c_TTD, c_JTD])
+theorem bb15_c_ND : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 0 [N, D] = true :=
+  allProgsS_of_children (by decide) (by simp [c_IND, c_DND, c_NND, c_TND])
+theorem bb15_c_DD : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 0 [D, D] = true :=
+  allProgsS_of_children (by decide) (by simp [c_IDD, c_DDD, c_NDD, c_TDD])
+theorem bb15_c_ID : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 0 [I, D] = true :=
+  allProgsS_of_children (by decide) (by simp [c_IID, c_DID, c_NID, c_TID])
+theorem bb15_c_D : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 14 0 [D] = true :=
+  allProgsS_of_children (by decide) (by simp [bb15_c_ID, bb15_c_DD, bb15_c_ND, bb15_c_TD])
+theorem bb15_c_TI : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 1 [T, I] = true :=
+  allProgsS_of_children (by decide) (by simp [c_ITI, c_DTI, c_NTI, c_TTI, c_JTI])
+theorem bb15_c_NI : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 0 [N, I] = true :=
+  allProgsS_of_children (by decide) (by simp [c_INI, c_DNI, c_NNI, c_TNI])
+theorem bb15_c_DI : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 0 [D, I] = true :=
+  allProgsS_of_children (by decide) (by simp [c_IDI, c_DDI, c_NDI, c_TDI])
+theorem bb15_c_II : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 13 0 [I, I] = true :=
+  allProgsS_of_children (by decide) (by simp [c_III, c_DII, c_NII, c_TII])
+theorem bb15_c_I : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 14 0 [I] = true :=
+  allProgsS_of_children (by decide) (by simp [bb15_c_II, bb15_c_DI, bb15_c_NI, bb15_c_TI])
+theorem bb15_root : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 15 0 [] = true :=
+  allProgsS_of_children (by decide) (by simp [bb15_c_I, bb15_c_D, bb15_c_N, bb15_c_T])
 
 theorem bb15 : IsBB 15 279 :=
-  ⟨bbUpper_of_check2 bb15_root,
+  ⟨bbUpper_of_checkS (n := 14) bb14.1 (by decide) bb15_root,
    parse "+[>++>+[->]->>]", by native_decide, by native_decide, by native_decide,
    haltsAt_of_firstHalt (fuel := 100000) (by native_decide)⟩
 

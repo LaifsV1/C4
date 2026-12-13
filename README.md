@@ -399,7 +399,7 @@ The programs as images, one pixel per command:
 ## Properties of C4
 Busy beaver: BB(n) is the most steps a halting program with n commands can
 take (no I/O, matched brackets, all counters starting at 0). Values up to
-n = 15 are proved in Lean (see [lean/](lean/)). Values for 16 and 17 were
+n = 16 are proved in Lean (see [lean/](lean/)). The value for 17 was
 computed by checking every program with our own non-halting provers, and
 18 is a lower bound. Details and method are in
 [docs/busy_beaver.md](docs/busy_beaver.md).

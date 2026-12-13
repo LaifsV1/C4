@@ -2,10 +2,9 @@
 
 This records what we computed about C4's busy beaver function, how the
 non-halting proofs work, what is still open, and what was hard along the way.
-BB(1) to BB(15) are proved in Lean (see [`lean/`](../lean/)). Sizes 16 and
-17 rest on our own C and Python provers, whose soundness is argued below but
-not machine-checked (see [Trust](#trust)). The Lean proofs of 16 and 17 are in
-progress.
+BB(1) to BB(16) are proved in Lean (see [`lean/`](../lean/)). Size 17 rests
+on our own C and Python provers, whose soundness is argued below but not
+machine-checked (see [Trust](#trust)).
 
 ## Definition
 
@@ -178,7 +177,7 @@ evidence of non-halting:
 - **Proved holdouts:** every proved holdout of sizes 16 and 17 still ran
   after 3×10⁸ steps.
 
-**Lean.** Sizes 1 to 15 are machine-checked (`lean/`):
+**Lean.** Sizes 1 to 16 are machine-checked (`lean/`):
 
 - **Semantics:** C4's semantics are transcribed from `src/C4.ml`.
 - **Enumeration:** a generator of every balanced program is proved complete.
@@ -193,9 +192,15 @@ evidence of non-halting:
   compiled code (`native_decide`, which trusts Lean's compiler), and the
   transcription of the interpreter isn't machine-checked.
 
-The Lean finder proves every size-16 program that needs a certificate (150)
-and every one the C search left at size 17 (1,207). The full Lean proofs of
-sizes 16 and 17 are in progress.
+Two proved reductions skip most programs: a prefix that never halts settles
+every program starting with it, and a program ending in `+`, `-` or `>` is
+covered by the value for one size smaller. A shifted-cycle checker settles
+most non-halting programs cheaply.
+
+The Lean finder proves every size-17 program the C search needed a
+certificate for (1,207). Proving size 17 in Lean is projected at 12 to 15
+minutes on 24 cores (4 to 5 hours on one), from the sheer number of
+programs; it hasn't been run.
 
 ## Collatz-like programs
 

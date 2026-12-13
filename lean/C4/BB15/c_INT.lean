@@ -2,5 +2,5 @@ import C4.Check
 set_option maxHeartbeats 0
 namespace C4.BB15
 open Cmd
-theorem c_INT : allProgs (checkProg2 279 8 100000) 12 1 [I, N, T] = true := by native_decide
+theorem c_INT : allProgsS (checkProg3 279 8 100000) (prefixNH3 8 100000) 12 1 [I, N, T] = true := by native_decide
 end C4.BB15

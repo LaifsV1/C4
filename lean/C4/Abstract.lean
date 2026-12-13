@@ -1,4 +1,5 @@
 import C4.Zipper
+import Std.Data.HashSet
 
 /-!
 # Abstract interpretation: a sound non-halting checker
@@ -38,10 +39,11 @@ def repConfig (p : List Cmd) (s : AConf) (r : Nat) : Config :=
 def asucc (p : List Cmd) (K : Nat) (s : AConf) : List AConf :=
   (reps K s.a1).map fun r => alpha K (step (repConfig p s r))
 
-/-- The trusted check. -/
+/-- The trusted check. Membership goes through a hash set built from `L`. -/
 def absOK (p : List Cmd) (K : Nat) (L : List AConf) : Bool :=
-  !(p.contains In) && L.contains (alpha K (init p)) &&
-  L.all fun s => !(zipAt p s.pos).1.isEmpty && (asucc p K s).all fun t => L.contains t
+  let S : Std.HashSet AConf := Std.HashSet.ofList L
+  !(p.contains In) && S.contains (alpha K (init p)) &&
+  L.all fun s => !(zipAt p s.pos).1.isEmpty && (asucc p K s).all fun t => S.contains t
 
 /-- Two configurations that agree on everything the abstract step can see. -/
 structure Agree (K : Nat) (c c' : Config) : Prop where
@@ -120,7 +122,8 @@ theorem not_mem_new {p : List Cmd} {c : Config} (hinv : Inv p c) {x : Cmd} (hx :
 /-- Soundness of the checker. -/
 theorem absOK_sound {p : List Cmd} {K : Nat} {L : List AConf} (h : absOK p K L = true) :
     ∀ k, ¬ halted (iter k (init p)) := by
-  simp only [absOK, Bool.and_eq_true, Bool.not_eq_true', List.all_eq_true, List.contains_iff_mem] at h
+  simp only [absOK, Std.HashSet.contains_ofList, Bool.and_eq_true, Bool.not_eq_true',
+    List.all_eq_true, List.contains_iff_mem] at h
   obtain ⟨⟨hIn, h0⟩, hall⟩ := h
   have hInp : In ∉ p := by simpa using hIn
   have key : ∀ k, alpha K (iter k (init p)) ∈ L := by
@@ -141,17 +144,18 @@ theorem absOK_sound {p : List Cmd} {K : Nat} {L : List AConf} (h : absOK p K L =
   simp at hne
   exact hne hk
 
-/-- Unverified search for a closed list (breadth-first, bounded by `fuel`). -/
+/-- Unverified search for a closed list (depth-first, bounded by `fuel`). -/
 def explore (p : List Cmd) (K : Nat) (fuel : Nat) : List AConf :=
-  go fuel [alpha K (init p)] [alpha K (init p)]
+  let s0 := alpha K (init p)
+  go fuel [s0] (Std.HashSet.emptyWithCapacity.insert s0) [s0]
 where
-  go : Nat → List AConf → List AConf → List AConf
-    | 0, _, seen => seen
-    | _, [], seen => seen
-    | f + 1, s :: todo, seen =>
-      let new := (asucc p K s).filter fun t => !seen.contains t
-      let new := new.eraseDups
-      go f (todo ++ new) (seen ++ new)
+  go : Nat → List AConf → Std.HashSet AConf → List AConf → List AConf
+    | 0, _, _, acc => acc
+    | _, [], _, acc => acc
+    | f + 1, s :: todo, seen, acc =>
+      let (todo, seen, acc) := (asucc p K s).foldl (fun (td, sn, ac) t =>
+        if sn.contains t then (td, sn, ac) else (t :: td, sn.insert t, t :: ac)) (todo, seen, acc)
+      go f todo seen acc
 
 /-- Try abstraction levels `K = 1, …, Kmax`. -/
 def neverHalts (p : List Cmd) (Kmax fuel : Nat) : Bool :=

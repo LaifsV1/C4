@@ -206,7 +206,7 @@ def findOne (p : List Cmd) (arr : List Arr) : Option Cert := Id.run do
         match xOf s1, xOf s2, xOf s3 with
         | some x1', some x2, some x3 =>
           let gs : List (Int × Int) :=
-            [(x2 - x1', 1)] ++
+            (if x3 - x2 == x2 - x1' then [(x2 - x1', 1)] else []) ++
             (if x2 - x1' != 0 && (x3 - x2) % (x2 - x1') == 0 then
               let e := (x3 - x2) / (x2 - x1'); [(x2 - e * x1', e)] else [])
           for (gc, ge) in gs do
