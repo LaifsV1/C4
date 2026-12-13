@@ -76,10 +76,8 @@ theorem halted_step_single (c : Cmd) (hT : c ≠ T) (hJ : c ≠ J) (cfg : Config
   | In => simp only; split <;> rfl
   | _ => rfl
 
-theorem suffix_bound {q : List Cmd} {c : Cmd} (hT : c ≠ T) (hJ : c ≠ J) {k : Nat}
-    (hk : HaltsAt (q ++ [c]) k) : ∃ kq, HaltsAt q kq ∧ k ≤ kq + 1 := by
-  -- lockstep invariant
-  have inv : ∀ j, iter j (init (q ++ [c])) = ext [c] (iter j (init q)) ∨
+theorem snoc_inv {q : List Cmd} {c : Cmd} (hT : c ≠ T) (hJ : c ≠ J) :
+    ∀ j, iter j (init (q ++ [c])) = ext [c] (iter j (init q)) ∨
       (halted (iter j (init (q ++ [c]))) ∧ halted (iter j (init q))) := by
     intro j
     induction j with
@@ -97,6 +95,10 @@ theorem suffix_bound {q : List Cmd} {c : Cmd} (hT : c ≠ T) (hJ : c ≠ J) {k :
           · left; exact e'
           · right; exact ⟨h1, h2⟩
       · right; rw [step_of_halted h1, step_of_halted h2]; exact ⟨h1, h2⟩
+
+theorem suffix_bound {q : List Cmd} {c : Cmd} (hT : c ≠ T) (hJ : c ≠ J) {k : Nat}
+    (hk : HaltsAt (q ++ [c]) k) : ∃ kq, HaltsAt q kq ∧ k ≤ kq + 1 := by
+  have inv := snoc_inv (q := q) hT hJ
   have hk1 := hk.1
   by_cases hq : ∃ j, halted (iter j (init q))
   · obtain ⟨j, hj⟩ := hq

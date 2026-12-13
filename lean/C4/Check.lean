@@ -3,6 +3,7 @@ import C4.Finder
 import C4.Prefix
 import C4.Cycler
 import C4.Suffix
+import C4.Lead
 
 /-! The per-program check with all three methods: run to halt, abstract interpretation, bouncers. -/
 
@@ -284,5 +285,98 @@ theorem allProgsS_of_children {f pre : List Cmd → Bool} {n d : Nat} {acc : Lis
   · split
     · rfl
     · exact h
+
+end C4
+
+namespace C4
+open Cmd
+
+/-- Appending `+` never makes a program halt sooner, so BB bounds go down to smaller sizes. -/
+theorem bbUpper_mono {m B : Nat} (h : BBUpper (m + 1) B) : BBUpper m B := by
+  intro q hl hc hb k hk
+  have hT : I ≠ T := by decide
+  have hJ : I ≠ J := by decide
+  have inv := snoc_inv (q := q) hT hJ
+  -- q ++ [+] has halted by step k + 1
+  have hP : halted (iter (k + 1) (init (q ++ [I]))) := by
+    rcases inv k with e | ⟨h1, _⟩
+    · rw [iter_succ', e]
+      exact halted_step_single I hT hJ _ (by have := hk.1; unfold halted at this; simp [ext, this])
+    · exact halted_mono (Nat.le_succ k) h1
+  obtain ⟨kp, hkp, hfirst⟩ := exists_first _ _ hP
+  -- and not before step k
+  have hge : k ≤ kp := by
+    rcases Nat.lt_or_ge kp k with hlt | hge
+    · exfalso
+      rcases inv kp with e | ⟨_, h2⟩
+      · rw [e] at hkp; unfold halted ext at hkp; simp at hkp
+      · exact hk.2 kp hlt h2
+    · exact hge
+  have := h (q ++ [I]) (by simp [hl]) (by intro x hx; simp at hx; rcases hx with hx | rfl
+                                          · exact hc x hx
+                                          · simp [Cmd5])
+    (by unfold Balanced at hb ⊢; rw [balB_snoc (Or.inl rfl)]; exact hb) kp ⟨hkp, hfirst⟩
+  omega
+
+theorem bbUpper_mono_le {n B : Nat} (h : BBUpper n B) : ∀ m, m ≤ n → BBUpper m B := by
+  intro m hm
+  induction n with
+  | zero => have : m = 0 := by omega
+            subst this; exact h
+  | succ n ih =>
+    rcases Nat.lt_or_ge m (n + 1) with hlt | hge
+    · exact ih (bbUpper_mono h) (by omega)
+    · have : m = n + 1 := by omega
+      subst this; exact h
+
+/-- Only programs starting with `+` (and ending in `]`) are checked: a leading `-`, `>` or `[`
+gives one step more than a smaller program, and a trailing `+ - >` one step more than `BB(n)`. -/
+theorem bbUpper_of_checkNF {n B B' Kmax fuel : Nat} (hprev : BBUpper n B') (hB : B' + 1 ≤ B)
+    (h : allProgsS (checkProg3 B Kmax fuel) (prefixNH3 Kmax fuel) n 0 [I] = true) :
+    BBUpper (n + 1) B := by
+  intro p hl hc hb k hk
+  match p, hl, hc, hb, hk with
+  | x :: q, hl, hc, hb, hk =>
+    have hql : q.length = n := by simpa using hl
+    have hqc : ∀ y ∈ q, y ∈ Cmd5 := fun y hy => hc y (List.mem_cons_of_mem _ hy)
+    have hx : x ∈ Cmd5 := hc x (List.mem_cons_self ..)
+    unfold Balanced at hb
+    simp only [Cmd5, List.mem_cons, List.not_mem_nil, or_false] at hx
+    rcases hx with rfl | rfl | rfl | rfl | rfl
+    · -- `+`: checked
+      have hbq : balB 0 q = true := by simpa [balB] using hb
+      rcases allProgsS_sound _ _ n 0 [I] h q hql hqc hbq with h1 | ⟨q', s, hqs, hq⟩ | ⟨q', c, hqc', hpc⟩
+      · simpa using checkProg3_sound h1 k hk
+      · simp at hqs
+        rw [hqs] at hk
+        exact absurd hk.1 (prefix_nonhalt (prefixNH3_sound hq) s k)
+      · simp at hqc'
+        rw [hqc'] at hk hl hc hb
+        have hT : c ≠ T := by rcases hpc with rfl | rfl | rfl <;> decide
+        have hJ : c ≠ J := by rcases hpc with rfl | rfl | rfl <;> decide
+        obtain ⟨kq, hkq, hle⟩ := suffix_bound hT hJ hk
+        have hq'l : q'.length = n := by simp at hl; omega
+        have hq'c : ∀ x ∈ q', x ∈ Cmd5 := fun x hx => hc x (List.mem_append_left _ hx)
+        have hq'b : Balanced q' := by unfold Balanced; rwa [balB_snoc hpc] at hb
+        have := hprev q' hq'l hq'c hq'b kq hkq
+        omega
+    · -- `-`
+      have hbq : balB 0 q = true := by simpa [balB] using hb
+      have := hprev q hql hqc hbq _ (lead_DN (Or.inl rfl) hbq hk)
+      omega
+    · -- `>`
+      have hbq : balB 0 q = true := by simpa [balB] using hb
+      have := hprev q hql hqc hbq _ (lead_DN (Or.inr rfl) hbq hk)
+      omega
+    · -- `[`
+      obtain ⟨r, hrl, hrc, hrb, hkr⟩ := lead_T (by simpa [balB] using hb) hk
+      have hr := bbUpper_mono_le hprev r.length (by omega)
+      have := hr r rfl (fun y hy => by
+        rcases List.mem_cons.mp (hrc y hy) with rfl | h
+        · simp [Cmd5]
+        · exact hqc y h) hrb _ hkr
+      omega
+    · -- `]` can't start a balanced program
+      simp [balB] at hb
 
 end C4
