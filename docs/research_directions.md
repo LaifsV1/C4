@@ -7,9 +7,10 @@ here; the rest are open.
 ## Partly answered
 
 - **Turing completeness** ([turing_completeness.md](turing_completeness.md)).
-  Three counters are enough, by a tested construction. With two, halting
-  appears to be decidable. A formal proof of the two-counter result, in Lean
-  or on paper, would settle it.
+  Three counters are enough, and with two, halting is decidable for
+  balanced programs without I/O. Both are proved in Lean
+  ([two_counter_decidability.md](two_counter_decidability.md)). Still open:
+  the two-counter result with unbalanced brackets and I/O, in Lean.
 - **Pipes** ([pipes.md](pipes.md)). A single program or a fixed pipe needs
   exponential time for palindromes, and a pipe that grows with the input
   doesn't. Still open: whether one 4-counter C4 program can simulate a fixed

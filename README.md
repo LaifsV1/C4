@@ -5,10 +5,14 @@
 Here is an interpreter (or emulator) for a 4-counter machine language I
 call `C4`. It's based on [BF](https://en.wikipedia.org/wiki/Brainfuck) syntax. The interpreter is written in OCaml.
 
-Given two counters can emulate a stack of 1s and 0s, four counters are
-capable of emulating a Turing Machine with alphabet `{0,1}`. Two counters 
-are actually enough to be Turing Complete, done by simulating four
-counters using two, but that would make programming very hard.
+C4 was inspired by Minsky's theorem: a deterministic finite-state machine with
+just two unbounded counters is computationally universal, because two counters
+can simulate four. That result relies on goto jumps, though, and C4 has only
+`[ ]` while loops, which can exit only when a counter is 0. It turns out this
+matters: C4 is Turing complete, and three of its counters are already universal
+(proved in Lean, by simulating Minsky's two-counter machines), but with two
+counters halting is decidable (proved in Lean).
+See [docs/turing_completeness.md](docs/turing_completeness.md).
 
 ## Compiling the C4 interpreter
 Counters use [Zarith](https://github.com/ocaml/Zarith) for arbitrary-size

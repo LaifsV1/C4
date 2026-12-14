@@ -43,3 +43,5 @@ minutes and size 17 about 12. To keep the machine responsive, use
   14 and up.
 - `tools/FinderTest.lean`, `tools/Profile.lean`: native executables for trying the finder and
   timing the checks.
+- `counters/`: a separate project, which depends on Mathlib, proving that C4 on two counters
+  has decidable halting and that three counters are universal. See its README.

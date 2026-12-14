@@ -1,0 +1,13 @@
+name = "Counters"
+version = "0.1.0"
+defaultTargets = ["Counters"]
+
+# Two counters are not enough, three are. Kept apart from ../ so that the busy beaver
+# proofs don't depend on Mathlib.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Counters"

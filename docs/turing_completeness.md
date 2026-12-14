@@ -1,9 +1,12 @@
 # Turing completeness
 
 C4 is Turing complete, and three of its four counters are already enough.
-With only two counters, halting looks decidable, so two are not enough.
-The first result is proved by a construction that was tested on the real
-interpreter. The second is a proof sketch, reviewed but not machine-checked.
+With only two counters, halting is decidable (for balanced programs without
+I/O), so two are not enough.
+Both are proved in Lean, in [`lean/counters`](../lean/counters): the first
+as a simulation of every two-counter Minsky machine (which are universal by
+Minsky's theorem), the second as a decision procedure, explained in
+[two_counter_decidability.md](two_counter_decidability.md).
 
 This replaces the argument once given in the README: that two counters are
 enough "by simulating four counters using two". That is Minsky's theorem for
@@ -11,6 +14,30 @@ counter machines with arbitrary jumps. It doesn't carry over to C4's `[ ]`
 loops, because every loop exit leaves the tested counter at 0.
 
 ## (A) C4 is Turing complete. Three counters are enough.
+
+**In Lean** (`Counters/Universal.lean`):
+
+```lean
+theorem universal (hk : 3 ≤ k) (prog : List Ins) (a b : Nat) :
+    RHalts k (compile k prog a b) ↔ MHalts prog a b
+```
+
+`prog` is any two-counter Minsky machine, and `compile k prog a b` is a C4 program
+for a ring of `k ≥ 3` counters that halts exactly when `prog` halts from registers
+`a, b`. With `k = 4` this is C4 itself; the program only uses three of the
+counters. Since two-counter Minsky machines are universal (Minsky 1967), so is
+C4 with three counters. The ring machine is in `Counters/Ring.lean`; it is the
+machine of `C4/Semantics.lean` with `k` counters and no I/O.
+
+The Lean proof follows the construction below, specialised to two registers
+(primes 2 and 3). It covers halting only. The rest of Theorem A is tested but
+not proved in Lean:
+
+- any number of registers;
+- the final counter encoding the registers;
+- that no decrement saturates;
+- that the unused counters stay 0. The proof keeps them at 0, but the
+  statement doesn't mention them.
 
 **Theorem A.** There is a computable map from Minsky machines M with input
 registers r to C4 programs P(M, r). P is balanced, uses only counters 1 to 3,
@@ -86,118 +113,23 @@ The input goes in as a prefix of `+`s.
 
 ## (B) C4 on 2 counters is not Turing complete. Halting is decidable.
 
-Setting: the program is balanced and I/O-free. The two cells form a ring,
-and `>` swaps them.
+For balanced, I/O-free programs on a ring of two counters, halting is
+decidable from any start state. Only this case is proved in Lean. The proof, and its Lean formalisation, are in
+[two_counter_decidability.md](two_counter_decidability.md). The key fact is
+that every loop exit leaves the tested counter at 0. So a loop containing
+another loop either runs its body once, never stops, or always stops in the
+same state.
 
-**Observation 0.** Every instruction acts relative to the pointer. So the
-state is just (c, o) = (current, other):
-- `>` swaps c and o;
-- `+` and `-` act on c;
-- brackets test c.
+The two cases below are argued on paper only, not in Lean:
 
-So the pointer bit carries no information.
+- **Unbalanced brackets add nothing.** Unmatched `]`s all come before
+  unmatched `[`s, and both sit at top level. So the program has the form
+  B0 ]u B1 ]u … Bk [u C1 [u … Cl:
+  - `B0 ]u B1` behaves like the balanced `B0[B0]B1`, and so on recursively.
+  - Each `[u` is a one-shot "halt if zero" that runs once.
+- **I/O.** `.` has no effect on the state. `,` with an empty input is the
+  clamp map x ↦ 0. Finite input should be handled the same way, but that
+  hasn't been written out.
 
-**Observation 1.** A loop only exits when its `]` sees c = 0. So right
-after any loop the state is (0, w): one number.
-
-**Lemma 1 (loops with a subloop forget).** Let `[B]` be a loop whose body
-has a top-level subloop, and let L_k be the last one. After L_k the state
-is (0, w). The rest of B is straight-line, and straight-line code never
-moves value between cells. So the zero cell ends as a constant α (from the
-program text), and the w cell ends as a clamp-affine g(w). If the loop's
-`]` tests:
-- the α cell with α = 0: the body runs at most once. This is an *if*.
-- the α cell with α > 0: once the body completes, the loop never exits.
-- the g(w) cell: if the loop exits, it exits in the fixed state (0, α).
-  This is a *forgetful* loop. Its iterations start from (u, α), so the loop
-  iterates a map Φ: N → N ∪ {⊥} until the value reaches 0.
-
-An exhaustive check covered all 41,980 such loops up
-to length 10, on all inputs in [0..5]², and found 0 exceptions.
-
-**Lemma 2 (one variable).** Inside the evaluation of Φ, at every top-level
-point the state is (F(u), constant), in some order. Straight-line code maps
-a cell by x ↦ max(x + a, b), since this form is closed under composition.
-
-**Lemma 3 (eventual quasi-linearity).** For every F arising in Lemma 2
-there is a computable T such that one of the following holds:
-- (a) for u ≥ T, F(u) = λu + δ(u mod K), with rational λ > 0 and
-  periodic δ, all computable;
-- (b) for u ≥ T, F(u) ∈ {C, ⊥}: a constant, or a value that is undefined
-  whenever a nested loop diverges.
-
-In case (b) the ⊥ set can be periodic or worse. For example,
-`[->[-]+>[->-]>]` started from (u, 0) halts iff u is even. This does not
-matter: ⊥ is never observed by a zero test, and the decision procedure
-evaluates nested loops by recursion on concrete values.
-
-The proof is by induction:
-- **Clamp maps** preserve the form.
-- **Innermost loop, even shift.** The tested cell iterates
-  h(x) = max(x − k, 0), or the loop diverges or exits after one pass. So
-  the number of passes is ⌈F(u)/k⌉, or a constant if the tested cell is
-  the constant one. The other cell is iterated by
-  max(x + a', b') and becomes max(γ + N a', b' + (N−1)a') or max(x + N a', b').
-  This is eventually linear in N or eventually constant.
-- **Innermost loop, odd shift.** The two cells alternate between maps P
-  and Q, and the tests see iterates of R = Q∘P. Each cell's hitting time
-  depends only on its own start value, and is a threshold function of it.
-  For large u there are three cases:
-  - the constant cell hits 0 first at a fixed time, and the u cell gets a
-    fixed number of clamp maps;
-  - the constant cell never hits 0 but the u cell does, at time
-    N(u) ≈ ⌈F(u)/k⌉, and the constant cell gets N(u) clamp maps, which
-    is again eventually linear or constant;
-  - neither cell hits 0, and the loop diverges.
-- **If.** The tested value is eventually constant or tends to ∞, so the
-  branch is eventually fixed. The case λ = 0 only arises as "eventually
-  constant", so no periodic zero tests can appear.
-- **Nested forgetful loop.** Its exit state is fixed, so it yields case
-  (b), and everything after it is constant. The first iteration starts
-  from (F(u), c), not (u, α), which is why its halting can vary with u.
-
-Composing pieces of this form keeps the form, because ⌈(λu+δ)/k⌉ is again
-of that form.
-
-**Theorem B.** Halting of balanced 2-counter C4 from any given (c, o) is
-decidable. So 2-counter C4 is not Turing complete under any computable
-input encoding.
-
-*Decision procedure*, by recursion on syntax, run on concrete values:
-- Straight-line code and if-statements: evaluate directly.
-- Innermost loops: closed forms decide them.
-- Forgetful loops: iterate Φ. If Φ is eventually constant or ⊥, the orbit
-  is bounded after one step, so detect a repeat. If λ > 1, the orbit
-  diverges once it exceeds a computable bound. If λ < 1, it always comes
-  back below T. If λ = 1, the residues r ↦ r + δ(r) mod K are eventually
-  periodic, and the drift over the cycle decides (> 0 escapes, = 0 repeats
-  exactly, < 0 comes back down).
-
-So every orbit either repeats, provably escapes, or reaches 0.
-
-**Unbalanced brackets add nothing.** Unmatched `]`s all come before
-unmatched `[`s, and both sit at top level. So the program has the form
-B0 ]u B1 ]u … Bk [u C1 [u … Cl:
-- `B0 ]u B1` behaves like the balanced `B0[B0]B1`, and so on recursively.
-- Each `[u` is a one-shot "halt if zero" that runs once.
-
-**I/O.** `.` has no effect on the state. `,` with an empty input is the
-clamp map x ↦ 0. The theorem is stated for I/O-free programs; finite input
-should be handled the same way, but that hasn't been written out.
-
-**Review.** A separate reviewer attacked this proof. It found that the
-original Lemma 3 claimed "constant or ⊥" too strongly, and that the
-odd-shift case was missing a subcase. Both are fixed above. The reviewer
-also checked:
-- about 12,000 fragments, enumerated up to length 7 plus random ones of
-  length 11 to 15;
-- every output was quasi-linear, and no zero test depended on u
-  periodically.
-
-It judged Theorem B very likely correct.
-
-**Status.** Lemma 1 is fully proved and checked exhaustively. Lemmas 2 and 3
-and the decision procedure are a proof sketch that we believe is correct.
-The decision procedure has not been implemented. This matches Ørjan Johansen's 2011
-remark on Talk:Brainfuck: "I doubt that 2 will work because once you have
-passed the first ], a cell will be zero …".
+This matches Ørjan Johansen's 2011 remark on Talk:Brainfuck: "I doubt that 2
+will work because once you have passed the first ], a cell will be zero …".
