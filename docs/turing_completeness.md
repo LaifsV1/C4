@@ -133,3 +133,67 @@ The two cases below are argued on paper only, not in Lean:
 
 This matches Ørjan Johansen's 2011 remark on Talk:Brainfuck: "I doubt that 2
 will work because once you have passed the first ], a cell will be zero …".
+
+## How the proofs were checked
+
+The proofs were written with an AI assistant, so they were reviewed with
+separate reviewers that were given the code but not the conclusions, and asked
+to try to break them (December 2026).
+
+**Trust.** No `sorry`, `axiom`, `native_decide`, `implemented_by`, `unsafe`,
+`partial`, `opaque`, macros, `set_option` or instance overrides anywhere in
+`lean/counters`; the only notation is `⬝` for sequencing programs. `lake build`
+prints the axioms behind each theorem:
+
+```
+'Counters.decide2_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counters.decide2_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counters.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+These are Lean's standard axioms.
+
+**Statements.** The risk with a machine-checked proof is a statement that says
+less than intended. Two reviewers read `Spec.lean` and `Ring.lean` line by line
+against the interpreter (`src/C4.ml`) and `lean/C4/Semantics.lean`, and found
+nothing wrong:
+
+- The machines match C4: saturating `-`, `>` as a rotation, `[ ]` with the
+  same `seek`, halting when the program runs out, start from zeros.
+- `decide2` is an ordinary computable function (a fuel search with a Boolean
+  certificate checker); classical logic appears only in the proof that the
+  search stops.
+- The Minsky machine is the standard one, with a real zero test, so it is
+  universal. `compile` is a total function that never looks at whether the
+  machine halts.
+- No spec name is redefined or shadowed.
+
+`Ring2.lean` was added after review to close a gap they noted: the two-counter
+theorem is about a machine with a swap, and `decide2_ring` restates it for the
+ring machine of `Ring.lean` with two counters.
+
+**Tests.** The proofs show the decider and compiler are right about the Lean
+machines; the tests check that those machines are C4. No disagreements were
+found:
+
+- `decide2` against bounded runs of the Lean machine and of the OCaml
+  interpreter (two-counter `>` run as `>>` on four counters): every balanced
+  program up to 8 symbols, random programs up to 30 symbols, and 561 loop-heavy
+  variants, about 1.1 million program/start pairs in all.
+- The Lean ring machine with 4 counters against the interpreter on every
+  program up to 7 symbols (counters and step counts identical), and with 2
+  counters against `Spec.lean` state by state.
+- `compile` for 9 Minsky machines, 72 inputs, with k = 3, 4, 5; for k = 4 also
+  run as `.c4` text in the interpreter. Halting and final counters matched.
+
+A test can only confirm "doesn't halt" up to its step bound; for those cases
+the proof is the guarantee.
+
+**Not machine-checked.**
+
+- That the Lean machines are the OCaml interpreter. This is checked by reading
+  and testing only.
+- Minsky's theorem that two-counter machines are universal is cited, not
+  formalised.
+- The proofs haven't been replayed in an independent kernel checker such as
+  `lean4checker`.

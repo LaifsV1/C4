@@ -17,7 +17,10 @@ uses only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`),
 with no `sorry` and no `native_decide`.
 
 **Scope.** Balanced programs over `+ - > [ ]`, no I/O, on a ring of two counters,
-from any start state.
+from any start state. `Ring2.lean` checks that this machine is the ring machine
+of `Ring.lean` with `k = 2` (there `>` rotates a list of two, i.e. swaps), so
+`decide2_ring : Balanced p → (decide2 p 0 0 = true ↔ RHalts 2 p)` states the
+result in the same terms as the three-counter theorem.
 
 ## Setting
 
@@ -257,6 +260,7 @@ all ≥ T. The cases:
 | `Check.lean`, `CheckSound.lean` | the "never halts" checker and its soundness |
 | `Complete.lean` | completeness of the checker |
 | `Main.lean` | parsing, `decide2` and `decide2_spec` |
+| `Ring2.lean` | the same result for the ring machine of `Ring.lean` with two counters |
 
 The Lean proof makes three simplifications to the argument above:
 
