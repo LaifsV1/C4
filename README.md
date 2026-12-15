@@ -401,7 +401,7 @@ The programs as images, one pixel per command:
 | `screen_shade.c4`<br>89 KB → 3.2 KB | <img src="images/shooter3d/screen_shade.png" width="50" height="50"> | `screen_ascii.c4`<br>74 KB → 2.9 KB | <img src="images/shooter3d/screen_ascii.png" width="50" height="50"> |
 
 ## Properties of C4
-Number of counters: three counters are enough for Turing completeness, and
+**Number of counters:** three counters are enough for Turing completeness, and
 two are not. Both results are proved in Lean ([lean/counters](lean/counters)).
 
 - With three or more counters, every two-counter Minsky machine compiles to a
@@ -425,7 +425,7 @@ and nanoda, an independent kernel. I couldn't find an earlier mechanised proof
 of either result. The argument, the review and the tests are in
 [docs/turing_completeness.md](docs/turing_completeness.md).
 
-Busy beaver: BB(n) is the most steps a halting program with n commands can
+**Busy beaver:** BB(n) is the most steps a halting program with n commands can
 take (no I/O, matched brackets, all counters starting at 0). Values up to
 n = 17 are proved in Lean ([docs/busy_beaver_proofs.md](docs/busy_beaver_proofs.md)). For 18
 only a lower bound is known. How they were found is in [docs/busy_beaver.md](docs/busy_beaver.md).
@@ -439,7 +439,7 @@ per round until a remainder check fails, like the Collatz problem. Its run
 is too long to simulate, but Lean proves its step count by jumping over the
 inner loop. 16 programs of size 18 are still unresolved.
 
-Shortest programs: starting with x in r1 (and y in r2), these are the
+**Shortest programs:** starting with x in r1 (and y in r2), these are the
 shortest programs that leave the answer in a counter. Every shorter program
 was ruled out by an exhaustive search: on some input from 0 to 9 (0 to 4
 for x and y), it halts with a wrong answer or provably never halts.
