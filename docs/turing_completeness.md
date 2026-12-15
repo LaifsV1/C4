@@ -151,7 +151,15 @@ prints the axioms behind each theorem:
 'Counters.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-These are Lean's standard axioms.
+These are Lean's standard axioms. `leanchecker` (lean4checker, shipped with
+the toolchain) replays the compiled proofs through the kernel again, outside
+the build; `leanchecker --fresh Counters.Checks`, which also replays
+everything imported from Lean core and Mathlib, passes in about two minutes.
+The proofs also pass an independent kernel, nanoda 0.4.17 (written in Rust,
+also shipped with the toolchain): `leanexport Counters.Checks --` the three
+theorems exports their 7,947 declarations with all dependencies, and
+`nanoda_bin` checks them with only `propext`, `Classical.choice` and
+`Quot.sound` permitted, in about three seconds.
 
 **Statements.** The risk with a machine-checked proof is a statement that says
 less than intended. Two reviewers read `Spec.lean` and `Ring.lean` line by line
@@ -195,5 +203,3 @@ the proof is the guarantee.
   and testing only.
 - Minsky's theorem that two-counter machines are universal is cited, not
   formalised.
-- The proofs haven't been replayed in an independent kernel checker such as
-  `lean4checker`.
