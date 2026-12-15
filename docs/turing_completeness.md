@@ -134,6 +134,47 @@ The two cases below are argued on paper only, not in Lean:
 This matches Ørjan Johansen's 2011 remark on Talk:Brainfuck: "I doubt that 2
 will work because once you have passed the first ], a cell will be zero …".
 
+## (C) The two-counter busy beaver is computable
+
+Because halting is decidable, so is the busy beaver function for two
+counters, unlike the four-counter BB. `Counters/BB2.lean` defines `bb2 n`: it
+runs `decide2` on every program of size `n` and, for those that halt, takes
+the number of steps. Then it proves `bb2 n` is the busy beaver, for every `n`:
+
+```lean
+-- every balanced program of size n that halts has halted after bb2 n steps
+theorem bb2_upper (hp : Balanced p) (hn : p.length = n)
+    (hh : ∃ k, halted (iter k (start p))) : halted (iter (bb2 n) (start p))
+-- some balanced program of size n halts after exactly bb2 n steps
+theorem bb2_attained (n : Nat) : ∃ p, Balanced p ∧ p.length = n ∧
+    halted (iter (bb2 n) (start p)) ∧ ∀ k < bb2 n, ¬ halted (iter k (start p))
+```
+
+Programs start with both counters at 0, and steps are counted as in
+[busy_beaver.md](busy_beaver.md).
+
+**Values.** The kernel can't evaluate `bb2` (`decide2` searches with
+`Nat.find`, which uses well-founded recursion), so specific values are not
+Lean theorems. `#eval` gives n = 0..7. Up to n = 16 they were computed by an
+enumeration in C (not in the repository): every balanced program is run for
+10,000 steps, exact repeated states count as non-halting, and every program
+left over is settled by `decide2` run with `lake env lean --run` (479 million
+of them at n = 16; none halts). The enumeration agrees with `#eval bb2` for
+n ≤ 7, and the champions' step counts agree with `Spec.lean`.
+
+| n | 1–4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BB₂(n) | n | 8 | 12 | 16 | 20 | 24 | 30 | 45 | 66 | 94 | 125 | 163 | 204 |
+
+**Growth (observed, not proved).** From n = 11 to 16 the champions are
+`a+[b+[->]b+>]` with a = 1 (even n) or 2 (odd n), giving 10b² + 9b + 8 for
+even n, b = (n − 8)/2, and 10b² + 19b + 16 for odd n, b = (n − 9)/2. That
+family is quadratic. Chains of multiplying loops grow exponentially: each
+stage `[->` m×`+` `>]>` multiplies a counter by m for m + 6 commands, so
+BB₂(n) ≥ c·1.16ⁿ for large n, and in a search over such chains they overtake
+the quadratic family between n = 30 and 34. Whether BB₂ is at most
+exponential, and whether its champions become periodic in n, is open.
+
 ## How the proofs were checked
 
 The proofs were written with an AI assistant, so they were reviewed with
@@ -148,6 +189,8 @@ prints the axioms behind each theorem:
 ```
 'Counters.decide2_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counters.decide2_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counters.bb2_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counters.bb2_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counters.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
@@ -159,7 +202,10 @@ The proofs also pass an independent kernel, nanoda 0.4.17 (written in Rust,
 also shipped with the toolchain): `leanexport Counters.Checks --` the three
 theorems exports their 7,947 declarations with all dependencies, and
 `nanoda_bin` checks them with only `propext`, `Classical.choice` and
-`Quot.sound` permitted, in about three seconds.
+`Quot.sound` permitted, in about three seconds. `BB2.lean` was added after
+these runs and was checked the same way: `leanchecker Counters.BB2` passes,
+and nanoda checks the five theorems' 8,020 declarations. The reviews below
+predate `BB2.lean` and don't cover it.
 
 **Statements.** The risk with a machine-checked proof is a statement that says
 less than intended. Two reviewers read `Spec.lean` and `Ring.lean` line by line
