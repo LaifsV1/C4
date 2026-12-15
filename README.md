@@ -401,6 +401,30 @@ The programs as images, one pixel per command:
 | `screen_shade.c4`<br>89 KB → 3.2 KB | <img src="images/shooter3d/screen_shade.png" width="50" height="50"> | `screen_ascii.c4`<br>74 KB → 2.9 KB | <img src="images/shooter3d/screen_ascii.png" width="50" height="50"> |
 
 ## Properties of C4
+Number of counters: three counters are enough for Turing completeness, and
+two are not. Both results are proved in Lean ([lean/counters](lean/counters)).
+
+- With three or more counters, every two-counter Minsky machine compiles to a
+  C4 program that halts exactly when the machine does. One counter holds the
+  machine's state and both registers as (L+1)·2^a·3^b + q, and a Collatz-style
+  table built from
+  [Ørjan Johansen's 3-cell BF construction](https://esolangs.org/wiki/Collatz_function)
+  steps it. [Holzer and Kutrib](https://doi.org/10.1007/978-3-540-31834-7_19)
+  showed in 2004 that three registers suffice for WHILE programs.
+- With two counters, halting is decidable for balanced programs without I/O,
+  from any starting values. The decision procedure finds either a run that
+  halts or a certificate that the program loops forever. It works because a
+  loop only exits when its counter is 0, so after every exit just one counter
+  carries information. I couldn't find a published proof of this. People on
+  the esolangs wiki have asked about it since 2005
+  ([Talk:Brainfuck](https://esolangs.org/wiki/Talk:Brainfuck),
+  [Talk:Brainpocalypse](https://esolangs.org/wiki/Talk:Brainpocalypse)).
+
+The proofs use only Lean's standard axioms, and they also pass `leanchecker`
+and nanoda, an independent kernel. I couldn't find an earlier mechanised proof
+of either result. The argument, the review and the tests are in
+[docs/turing_completeness.md](docs/turing_completeness.md).
+
 Busy beaver: BB(n) is the most steps a halting program with n commands can
 take (no I/O, matched brackets, all counters starting at 0). Values up to
 n = 17 are proved in Lean ([docs/busy_beaver_proofs.md](docs/busy_beaver_proofs.md)). For 18
