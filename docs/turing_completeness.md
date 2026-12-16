@@ -183,11 +183,21 @@ proof never counts the loops' steps.
 `a+[b+[->]b+>]` with a = 1 (even n) or 2 (odd n), giving 10b² + 9b + 8 for
 even n, b = (n − 8)/2, and 10b² + 19b + 16 for odd n, b = (n − 9)/2. That
 family is quadratic. Chains of multiplying loops grow exponentially: each
-stage `[->` m×`+` `>]>` multiplies a counter by m for m + 6 commands, so
-BB₂(n) ≥ c·1.16ⁿ for large n (the doubling chain above gives only about
-1.09ⁿ), and in a search over such chains they overtake
-the quadratic family between n = 30 and 34. Whether BB₂ is at most
-exponential, and whether its champions become periodic in n, is open.
+stage `[->` m×`+` `>]>` multiplies a counter by m for m + 6 commands. The
+tail `[-[->+>]>]` then squares the result: each pass decrements v and copies
+it back through the other counter, so from v it takes (5v² + 3v + 2)/2 steps.
+A chain followed by the tail gives about m^(2/(m+6)) per command, best at
+m = 7, so BB₂(n) ≥ c·1.35ⁿ for large n (the doubling chain proved above gives
+only about 1.09ⁿ). In a simulator search over such programs they overtake the
+quadratic family at n = 25, with `+++++[->++++>]>[-[->+>]>]` (1,078 steps
+against 808), and reach 16,653 steps at n = 34 and 117,395 at n = 40.
+
+A loop can't do better than square in this way. A loop whose body ends with
+an odd number of `>` after its last inner loop always exits in the same state,
+fixed by the program text. So once such an inner loop has actually run,
+the outer loop's next pass starts from a fixed value, and a halting loop can't
+revisit a value. This suggests BB₂(n) ≤ Cⁿ, but it isn't proved. Whether BB₂ is
+at most exponential, and whether its champions become periodic in n, is open.
 
 ## How the proofs were checked
 
