@@ -419,7 +419,7 @@ two are not. Both results are proved in Lean ([lean/counters](lean/counters)).
   the esolangs wiki have asked about it since 2005
   ([Talk:Brainfuck](https://esolangs.org/wiki/Talk:Brainfuck),
   [Talk:Brainpocalypse](https://esolangs.org/wiki/Talk:Brainpocalypse)).
-  So the two-counter busy beaver is computable, and that is proved in Lean too.
+  The two-counter busy beaver is computable, and that is proved in Lean too.
 
 The proofs use only Lean's standard axioms, and they also pass `leanchecker`
 and nanoda, an independent kernel. I couldn't find an earlier mechanised proof
