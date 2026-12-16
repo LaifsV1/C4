@@ -166,12 +166,26 @@ n ≤ 7, and the champions' step counts agree with `Spec.lean`.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | BB₂(n) | n | 8 | 12 | 16 | 20 | 24 | 30 | 45 | 66 | 94 | 125 | 163 | 204 |
 
+**Lower bound (proved).** `Counters/BB2Lower.lean` proves that BB₂ grows at
+least exponentially:
+
+```lean
+theorem bb2_lower (hn : 0 < n) : 2 ^ ((n - 1) / 8) ≤ bb2 n
+```
+
+The witness is r × `+` followed by k blocks `[->++>]>`. On two counters `>`
+swaps them, so each block doubles the current counter, and the program halts
+with r·2ᵏ in a counter. Every step adds at most 1 to the sum of the counters,
+so it ran for at least that many steps, and `bb2_upper` gives the bound. The
+proof never counts the loops' steps.
+
 **Growth (observed, not proved).** From n = 11 to 16 the champions are
 `a+[b+[->]b+>]` with a = 1 (even n) or 2 (odd n), giving 10b² + 9b + 8 for
 even n, b = (n − 8)/2, and 10b² + 19b + 16 for odd n, b = (n − 9)/2. That
 family is quadratic. Chains of multiplying loops grow exponentially: each
 stage `[->` m×`+` `>]>` multiplies a counter by m for m + 6 commands, so
-BB₂(n) ≥ c·1.16ⁿ for large n, and in a search over such chains they overtake
+BB₂(n) ≥ c·1.16ⁿ for large n (the doubling chain above gives only about
+1.09ⁿ), and in a search over such chains they overtake
 the quadratic family between n = 30 and 34. Whether BB₂ is at most
 exponential, and whether its champions become periodic in n, is open.
 
@@ -191,6 +205,7 @@ prints the axioms behind each theorem:
 'Counters.decide2_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counters.bb2_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counters.bb2_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counters.bb2_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counters.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
@@ -204,8 +219,10 @@ theorems exports their 7,947 declarations with all dependencies, and
 `nanoda_bin` checks them with only `propext`, `Classical.choice` and
 `Quot.sound` permitted, in about three seconds. `BB2.lean` was added after
 these runs and was checked the same way: `leanchecker Counters.BB2` passes,
-and nanoda checks the five theorems' 8,020 declarations. The reviews below
-predate `BB2.lean` and don't cover it.
+and nanoda checks the five theorems' 8,020 declarations. `BB2Lower.lean`
+came later still: `leanchecker Counters.BB2Lower` passes, and nanoda checks
+all six theorems' 8,061 declarations. The reviews below predate `BB2.lean`
+and `BB2Lower.lean` and don't cover them.
 
 **Statements.** The risk with a machine-checked proof is a statement that says
 less than intended. Two reviewers read `Spec.lean` and `Ring.lean` line by line

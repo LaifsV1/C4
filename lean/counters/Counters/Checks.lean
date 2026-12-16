@@ -1,5 +1,5 @@
 import Counters.Ring2
-import Counters.BB2
+import Counters.BB2Lower
 import Counters.Universal
 
 /-! `lake build` prints these: the axioms behind the main theorem, and a few runs of the decider. -/
@@ -10,6 +10,7 @@ namespace Counters
 #print axioms decide2_ring
 #print axioms bb2_upper
 #print axioms bb2_attained
+#print axioms bb2_lower
 
 private def P (s : String) : List Cmd := s.toList.filterMap fun
   | '+' => some .I | '-' => some .D | '>' => some .N | '[' => some .T | ']' => some .J | _ => none
