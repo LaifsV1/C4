@@ -15,6 +15,10 @@ precompileModules = true
 name = "C4"
 precompileModules = true
 
+# Independent of the busy beaver enumeration and Mathlib.
+[[lean_lib]]
+name = "Guards"
+
 [[lean_exe]]
 name = "finder-test"
 root = "tools.FinderTest"

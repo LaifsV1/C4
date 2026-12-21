@@ -10,10 +10,13 @@ Lean 4.36, no dependencies:
 
     lake build
 
-Both libraries are precompiled (`precompileModules`), so the checks over all programs run as
+`C4Core` and `C4` are precompiled (`precompileModules`), so the checks over all programs run as
 native code. Sizes 14 to 17 use every core while they build; on 8 cores, size 16 takes about 3
 minutes and size 17 about 12. To keep the machine responsive, use
 `taskset -c 0-7 nice -n 19 lake build`.
+
+To check the two-counter loop variants separately, run `lake build Guards`.
+[Loop guards](../docs/loop_guards.md) explains the results and the model.
 
 ## Files
 
@@ -43,5 +46,8 @@ minutes and size 17 about 12. To keep the machine responsive, use
   14 and up.
 - `tools/FinderTest.lean`, `tools/Profile.lean`: native executables for trying the finder and
   timing the checks.
+- `Guards/MixedLoops.lean`, `Guards/ZeroOnly.lean`: the Minsky simulation
+  with both guards and the halting decider for while-zero alone.
+  `Guards.lean` checks examples and prints the axioms.
 - `counters/`: a separate project, which depends on Mathlib, proving that C4 on two counters
   has decidable halting and that three counters are universal. See its README.

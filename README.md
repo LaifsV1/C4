@@ -426,6 +426,18 @@ and nanoda, an independent kernel. I couldn't find an earlier mechanised proof
 of either result. The argument, the review and the tests are in
 [docs/turing_completeness.md](docs/turing_completeness.md).
 
+**Loop guards:** `[P]` runs P while the current counter is nonzero. Suppose
+we add `(P)`, which runs P while the current counter is zero. The table
+covers balanced programs on two counters without I/O
+([Lean proofs](docs/loop_guards.md)).
+
+| Constructs allowed | Halting problem | Turing complete? |
+|---|---|---|
+| `[ ]` alone | Decidable | No |
+| `( )` alone | Decidable | No |
+| `[ ]` and `( )` | Undecidable | Yes |
+| `[ ]` and `if zero` without `else` | Undecidable | Yes |
+
 **Busy beaver:** BB(n) is the most steps a halting program with n commands can
 take (no I/O, matched brackets, all counters starting at 0). Values up to
 n = 17 are proved in Lean ([docs/busy_beaver_proofs.md](docs/busy_beaver_proofs.md)). For 18

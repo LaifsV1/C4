@@ -134,6 +134,10 @@ The two cases below are argued on paper only, not in Lean:
 This matches Ørjan Johansen's 2011 remark on Talk:Brainfuck: "I doubt that 2
 will work because once you have passed the first ], a cell will be zero …".
 
+What if we reverse the loop test? On two counters halting is still
+decidable. Allow both tests and two counters suffice for universality.
+[Loop guards](loop_guards.md) gives the construction and the Lean proofs.
+
 ## (C) The two-counter busy beaver is computable
 
 Because halting is decidable, so is the busy beaver function for two
