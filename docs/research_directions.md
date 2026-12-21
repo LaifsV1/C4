@@ -38,10 +38,10 @@ here; the rest are open.
   equivalent to an open problem. The size-18 champion iterates a 3/2 map but
   halts, because one of its counters keeps being reset. A cryptid also needs
   a counter that drifts, as bbchallenge's Antihydra has.
-- **Loop nesting.** Programs whose loops are nested only one deep might have
-  decidable halting and equivalence. The Turing-completeness construction
-  needs nesting that grows with the machine, so where the boundary lies is
-  open.
+- **Loop nesting.** [Depth 2 suffices](loop_depth.md) on three and four
+  counters. With two counters and both loop guards, depth 1 is decidable
+  and depth 4 suffices. What happens at depths 2 and 3? Is equivalence
+  decidable for ordinary depth-1 programs?
 - **Loop-free code.** On one counter, `+-` cancels but `-+` doesn't: loop-free
   code is the bicyclic monoid. This gives a normal form and a complete
   equivalence check for loop-free code.

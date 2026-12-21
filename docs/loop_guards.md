@@ -19,6 +19,8 @@ swapped counters. Parentheses are notation for the variant studied here.
 The OCaml interpreter ignores the parentheses and executes the commands
 between them as ordinary C4.
 
+See [loop nesting](loop_depth.md) for what happens at bounded depth.
+
 ## Why the direction of the test matters
 
 An ordinary loop leaves the current counter at zero on **exit**.
@@ -163,7 +165,7 @@ This target uses the standard library. [Guards.lean](../lean/Guards.lean)
 runs examples and prints the axioms for the main results. The separate
 [original two-counter proof](../lean/counters/README.md) uses Mathlib.
 
-The four results printed by `Guards.lean` also passed a separate check
+The four `Mixed` results printed by `Guards.lean` also passed a separate check
 with nanoda 0.4.17. We exported them together with `leanexport` and
 checked all 3,481 declarations, allowing only `propext`, `Classical.choice`
 and `Quot.sound`. Lean's kernel also accepted the same export.

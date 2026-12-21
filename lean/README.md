@@ -15,8 +15,8 @@ native code. Sizes 14 to 17 use every core while they build; on 8 cores, size 16
 minutes and size 17 about 12. To keep the machine responsive, use
 `taskset -c 0-7 nice -n 19 lake build`.
 
-To check the two-counter loop variants separately, run `lake build Guards`.
-[Loop guards](../docs/loop_guards.md) explains the results and the model.
+Run `lake build Guards` separately to check the proofs about
+[loop guards](../docs/loop_guards.md) and [loop nesting](../docs/loop_depth.md).
 
 ## Files
 
@@ -48,6 +48,8 @@ To check the two-counter loop variants separately, run `lake build Guards`.
   timing the checks.
 - `Guards/MixedLoops.lean`, `Guards/ZeroOnly.lean`: the Minsky simulation
   with both guards and the halting decider for while-zero alone.
+- `Guards/Depth.lean` compiles Minsky machines to depth 2 on three or four counters.
+- `Guards/Flat.lean` and `Guards/FlatMixed.lean` decide halting at depth 1.
   `Guards.lean` checks examples and prints the axioms.
 - `counters/`: a separate project, which depends on Mathlib, proving that C4 on two counters
   has decidable halting and that three counters are universal. See its README.
