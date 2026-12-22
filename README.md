@@ -426,9 +426,11 @@ and nanoda, an independent kernel. I couldn't find an earlier mechanised proof
 of either result. The argument, the review and the tests are in
 [docs/turing_completeness.md](docs/turing_completeness.md).
 
-**Loop nesting:** how deep do the loops have to be? Depth 1 allows any
-number of loops, as long as none is inside another. For balanced programs
-without I/O we get the following [results](docs/loop_depth.md).
+**Loop nesting:** with three or four counters, two levels of nested loops
+are enough for Turing completeness. If no loop is inside another, halting
+is decidable for balanced programs without I/O, regardless of the number
+of counters. Both results are proved in Lean
+([docs/loop_depth.md](docs/loop_depth.md)).
 
 | Counters | No loops | Depth ≤ 1 | Depth ≤ 2 | Any depth |
 |---|---|---|---|---|
@@ -436,9 +438,11 @@ without I/O we get the following [results](docs/loop_depth.md).
 | 3 or 4 | Always halts | Decidable | Universal | Universal |
 
 **Loop guards:** `[P]` runs P while the current counter is nonzero. Suppose
-we add `(P)`, which runs P while the current counter is zero. The table
-covers balanced programs on two counters without I/O
-([Lean proofs](docs/loop_guards.md)).
+we add `(P)`, which runs P while the current counter is zero. With either
+kind of loop alone, halting on two counters is decidable for balanced
+programs without I/O. With both, two counters are enough for Turing
+completeness. These results are proved in Lean
+([docs/loop_guards.md](docs/loop_guards.md)).
 
 | Constructs allowed | Halting problem | Turing complete? |
 |---|---|---|
