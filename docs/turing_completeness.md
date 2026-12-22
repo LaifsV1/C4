@@ -183,25 +183,38 @@ with r·2ᵏ in a counter. Every step adds at most 1 to the sum of the counters,
 so it ran for at least that many steps, and `bb2_upper` gives the bound. The
 proof never counts the loops' steps.
 
-**Growth (observed, not proved).** From n = 11 to 16 the champions are
+**Growth.** From n = 11 to 16 the observed champions are
 `a+[b+[->]b+>]` with a = 1 (even n) or 2 (odd n), giving 10b² + 9b + 8 for
-even n, b = (n − 8)/2, and 10b² + 19b + 16 for odd n, b = (n − 9)/2. That
-family is quadratic. Chains of multiplying loops grow exponentially: each
-stage `[->` m×`+` `>]>` multiplies a counter by m for m + 6 commands. The
-tail `[-[->+>]>]` then squares the result: each pass decrements v and copies
-it back through the other counter, so from v it takes (5v² + 3v + 2)/2 steps.
-A chain followed by the tail gives about m^(2/(m+6)) per command, best at
-m = 7, so BB₂(n) ≥ c·1.35ⁿ for large n (the doubling chain proved above gives
-only about 1.09ⁿ). In a simulator search over such programs they overtake the
-quadratic family at n = 25, with `+++++[->++++>]>[-[->+>]>]` (1,078 steps
-against 808), and reach 16,653 steps at n = 34 and 117,395 at n = 40.
+even n, b = (n − 8)/2, and 10b² + 19b + 16 for odd n, b = (n − 9)/2.
 
-A loop can't do better than square in this way. A loop whose body ends with
-an odd number of `>` after its last inner loop always exits in the same state,
-fixed by the program text. So once such an inner loop has actually run,
-the outer loop's next pass starts from a fixed value, and a halting loop can't
-revisit a value. This suggests BB₂(n) ≤ Cⁿ, but it isn't proved. Whether BB₂ is
-at most exponential, and whether its champions become periodic in n, is open.
+Each block `[->` m×`+` `>]>` multiplies the current counter by m in
+m + 6 commands of program text, starting with the other counter zero.
+The tail `[-[->+>]>]` takes exactly 3v² + v + 1 steps from (v, 0),
+[proved in Lean](two_counter_functions.md). A backward jump executes
+the opening bracket again. The tail leaves both counters zero.
+
+For example, one initial `+`, k blocks with m = 7 and the tail give
+11 + 13k commands and at least 3·7^(2k) steps. Padding at the end with
+up to 12 increments gives a lower bound of c·(7^(2/13))^n for large n,
+where 7^(2/13) is about 1.34901. This argument uses the tail theorem
+and the arithmetic of the blocks. The separate Lean theorem
+`bb2_lower` above uses doubling.
+
+The following examples were run with `Spec.step`. Start with a increments,
+then use the listed multipliers in order and finish with the tail.
+
+| Commands | a | Multipliers | Steps |
+|---|---|---|---|
+| 24 | 4 | 4 | 826 |
+| 25 | 5 | 4 | 1,272 |
+| 34 | 9 | 9 | 19,901 |
+| 40 | 6 | 6, 6 | 140,655 |
+
+At n = 24 the earlier quadratic family takes 720 steps. The table gives
+lower bounds only. The quadratic time bound for a fixed program allows
+constants depending on its text. Whether BB₂ is at most exponential in
+program length and whether its champions become periodic in n remain open
+here.
 
 ## How the proofs were checked
 

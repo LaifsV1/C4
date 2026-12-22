@@ -2,7 +2,8 @@
 
 Questions about C4 that might interest people working on programming
 languages and formal methods. Some are partly answered in the other documents
-here; the rest are open.
+here. [Related work](related_work.md) compares C4 with several other
+counter machines and explains which results depend on the instruction set.
 
 ## Partly answered
 
@@ -11,6 +12,10 @@ here; the rest are open.
   balanced programs without I/O. Both are proved in Lean
   ([two_counter_decidability.md](two_counter_decidability.md)). Still open:
   the two-counter result with unbalanced brackets and I/O, in Lean.
+- **Two-counter functions.** [The output theorem](two_counter_functions.md)
+  gives a necessary condition on total unary functions. Which of the
+  functions satisfying it can actually be computed? Can we bound the
+  constants in the quadratic running time in terms of program length?
 - **Pipes** ([pipes.md](pipes.md)). A single program or a fixed pipe needs
   exponential time for palindromes, and a pipe that grows with the input
   doesn't. Still open: whether one 4-counter C4 program can simulate a fixed

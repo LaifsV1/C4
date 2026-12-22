@@ -1,3 +1,5 @@
+import Counters.Functions
+import Counters.Tight
 import Counters.Ring2
 import Counters.BB2Lower
 import Counters.Universal
@@ -11,6 +13,19 @@ namespace Counters
 #print axioms bb2_upper
 #print axioms bb2_attained
 #print axioms bb2_lower
+#print axioms Computes.shape
+#print axioms Computes.boolean
+#print axioms noParity
+#print axioms noPrimality
+#print axioms noGcd
+#print axioms noSquare
+#print axioms noExponential
+#print axioms noSqrt
+#print axioms noLog
+#print axioms doubleComputes
+#print axioms halfComputes
+#print axioms Growth.linearSpace_quadraticTime
+#print axioms Growth.tight
 
 private def P (s : String) : List Cmd := s.toList.filterMap fun
   | '+' => some .I | '-' => some .D | '>' => some .N | '[' => some .T | ']' => some .J | _ => none

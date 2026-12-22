@@ -426,6 +426,36 @@ and nanoda, an independent kernel. I couldn't find an earlier mechanised proof
 of either result. The argument, the review and the tests are in
 [docs/turing_completeness.md](docs/turing_completeness.md).
 
+**Computable functions with two counters:** you can divide x by 2 and
+get the quotient, but you can't get the remainder. Start with (x, 0)
+and choose in advance whether to read the current counter or the other
+one when the program stops. We only consider balanced programs without
+I/O that halt for every x.
+
+For all sufficiently large x, the answer f(x) is either constant or
+satisfies f(x + k) = f(x) + d for some fixed positive integers k and d.
+So if the answer is always 0 or 1, it eventually stays the same.
+This rules out parity, which changes every time x increases by 1.
+Both programs below leave the answer in the other counter. These results are
+proved in Lean ([docs/two_counter_functions.md](docs/two_counter_functions.md)).
+
+| Function | Two-counter program |
+|---|---|
+| 2x | `[->++>]` |
+| x div 2 | `-[-->+>]` |
+| x mod 2 | Impossible |
+| 1 if x is prime, 0 otherwise | Impossible |
+| x², 2^x | Impossible |
+| ⌊√x⌋, ⌊log₂ x⌋ | Impossible |
+| gcd(x, y), starting with (x, y) | Impossible |
+
+**Running time with two counters:** take any fixed, balanced program without I/O.
+If it halts from (x, y), it does so in O((x + y + 1)²) steps.
+Neither counter grows beyond O(x + y + 1). The quadratic bound is tight.
+From (n, 0), `[-[->+>]>]` takes exactly 3n² + n + 1 steps and leaves
+both counters at 0. The bounds and the exact step count are proved in
+Lean ([docs/two_counter_functions.md](docs/two_counter_functions.md)).
+
 **Loop nesting:** with three or four counters, two levels of nested loops
 are enough for Turing completeness. If no loop is inside another, halting
 is decidable for balanced programs without I/O, regardless of the number
@@ -437,7 +467,7 @@ of counters. Both results are proved in Lean
 | 1 or 2 | Always halts | Decidable | Decidable | Decidable |
 | 3 or 4 | Always halts | Decidable | Universal | Universal |
 
-**Loop guards:** `[P]` runs P while the current counter is nonzero. Suppose
+**Loop guards with two counters:** `[P]` runs P while the current counter is nonzero. Suppose
 we add `(P)`, which runs P while the current counter is zero. With either
 kind of loop alone, halting on two counters is decidable for balanced
 programs without I/O. With both, two counters are enough for Turing

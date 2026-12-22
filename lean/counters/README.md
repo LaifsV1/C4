@@ -1,6 +1,6 @@
 # How many counters C4 needs
 
-Two Lean theorems about C4 on a ring of `k` counters:
+The two main Lean theorems about C4 on a ring of `k` counters:
 
 - **Two counters are not enough.** Halting is decidable for balanced programs on two
   counters, from any start state (`Counters/Main.lean`, explained in
@@ -21,7 +21,14 @@ Two Lean theorems about C4 on a ring of `k` counters:
 
 The machines and the definitions used in the statements are in `Counters/Spec.lean`
 (two counters) and `Counters/Ring.lean` (`k` counters, and Minsky machines).
-Everything else is proof.
+The same two-counter machine is used in
+[What can two counters compute?](../../docs/two_counter_functions.md).
+`Functions.lean` proves that every bounded total numerical output with
+one varying input is eventually constant. `FlatCost.lean`, `Orbits.lean`
+and `Peak.lean` bound the intermediate values of both counters.
+`Time.lean` proves a quadratic time bound for each fixed program and
+`Tight.lean` gives a program that takes exactly 3n² + n + 1 commands
+on (n, 0).
 
 This project depends on Mathlib, unlike the busy beaver proofs in `../`. To check it:
 
@@ -30,7 +37,7 @@ lake exe cache get   # download prebuilt Mathlib
 lake build
 ```
 
-`Counters/Checks.lean` makes the build print the axioms the theorem uses (only `propext`,
+`Counters/Checks.lean` makes the build print the axioms the theorems use (only `propext`,
 `Classical.choice` and `Quot.sound`) and run the decider on a few programs. To confirm
 nothing is assumed or bypassed:
 

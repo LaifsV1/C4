@@ -281,6 +281,11 @@ One procedure, `decide2`, decides halting for every balanced 2-counter
 program from every start state. So 2-counter C4 is not Turing complete under
 any computable encoding of input into the start state.
 
+The same family theorem bounds the outputs of total programs. For
+example, a two-counter program can compute ⌊x/2⌋ but cannot always
+return x mod 2. [What can two counters compute?](two_counter_functions.md)
+also gives a tight quadratic time bound for each fixed program.
+
 ## Why the old Lemma 3 isn't needed
 
 The earlier sketch tried to describe the output of every loop as a function
