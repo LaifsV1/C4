@@ -19,6 +19,8 @@ Both variants can simulate any two-counter Minsky machine.
 
 These results are proved in Lean.
 
+See [variants/](variants/README.md) for the C2, C2L and C4++ interpreters.
+
 ## Compiling the C4 interpreter
 Counters use [Zarith](https://github.com/ocaml/Zarith) for arbitrary-size
 integers (`opam install zarith`). From the `src` directory:

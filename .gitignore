@@ -60,3 +60,8 @@ exp/
 *.cmx
 *.o
 src/c4
+
+# Variant interpreters
+variants/c2
+variants/c2l
+variants/c4++
