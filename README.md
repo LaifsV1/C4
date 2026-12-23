@@ -525,8 +525,9 @@ alone give an upper bound on the running time.
 If it wraps, two counters suffice to simulate a Minsky machine, even
 when both start at 0. In a program of length `L`, each counter can
 hold both an unbounded register value `x` and a jump address `a` as
-`xL + a`. The remainder `a` doubles as a bounded virtual counter. The
-program can count it down to zero without changing `x`. On two counters,
+`xL + a`. Together the two counters hold two unbounded register values
+and two bounded remainders. The program can use `a` as a virtual counter,
+counting it down to zero without changing `x`. On two counters,
 `>>` is a no-op, so it can be used as padding for jump destinations.
 Since `-` stops at zero, `-@` on `xL` jumps to the first instruction if
 `x` is zero and the last otherwise.
@@ -564,3 +565,6 @@ for x and y), it halts with a wrong answer or provably never halts.
 | 3x | `[->+++>>>]` | 10 | r2 |
 | x div 2 | `-[-->+>>>]` | 10 | r2 |
 | x mod 2 | `[[->>]+>>]` | 10 | r3 |
+
+See [Research directions](docs/research_directions.md) for open questions
+about C4 and its variants.

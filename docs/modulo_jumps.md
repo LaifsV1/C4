@@ -14,9 +14,24 @@ can hold xL for arbitrarily large x and still jump to address 0.
 | 1 | Decidable for arbitrary input | `Modulo.One.decideHalt_spec` |
 | 2 | Undecidable even from all zeros | `Virtual.two_counters` |
 
-The key is that each counter can do two jobs. In the value xL + a,
-the quotient x stores a register and the remainder a selects an instruction.
-A stretch of program addresses can then do the work of a separate timer.
+## Two counters, four values
+
+For a program of length L > 0, write the two counters as `xL + a` and
+`yL + b`. The quotients x and y are unbounded register values. The
+remainders a and b each range from 0 to L − 1 and can serve as bounded
+virtual counters.
+
+For example, with 100 instructions and counters (307, 512), the register
+values are 3 and 5 and the remainders are 7 and 12. If the first counter
+is current, `@` jumps to instruction 7. Both counters keep their values,
+so 12 is still available when the program selects the second counter.
+The program acts as a read-only lookup table. The selected remainder
+determines where execution continues.
+
+The four values share storage. For example, incrementing 399 to 400
+changes both the quotient and the remainder. The simulation uses the
+remainder as a timer while preserving the quotient, as shown below.
+It does not establish that all four values can be updated independently.
 
 ## One counter
 
