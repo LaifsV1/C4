@@ -5,14 +5,19 @@
 Here is an interpreter (or emulator) for a 4-counter machine language I
 call `C4`. It's based on [BF](https://en.wikipedia.org/wiki/Brainfuck) syntax. The interpreter is written in OCaml.
 
-C4 was inspired by Minsky's theorem: a deterministic finite-state machine with
-just two unbounded counters is computationally universal, because two counters
-can simulate four. That result relies on goto jumps, though, and C4 has only
-`[ ]` while loops, which can exit only when a counter is 0. It turns out this
-matters: C4 is Turing complete, and three of its counters are already universal
-(proved in Lean, by simulating Minsky's two-counter machines), but with two
-counters halting is decidable (proved in Lean).
-See [docs/turing_completeness.md](docs/turing_completeness.md).
+C4 was inspired by Minsky's theorem that two unbounded counters and
+conditional jumps suffice for Turing completeness. How many counters
+do we need if we have only C4's `[ ]` loops? [Three are enough](docs/turing_completeness.md).
+With two, [halting is decidable](lean/counters/Counters/Main.lean)
+for programs with matched brackets and no I/O.
+
+Two counters suffice again if we replace the brackets with a `goto`
+that jumps to a [fixed address when the current counter is nonzero](lean/Guards/GotoResults.lean).
+A second variant needs just four commands, `+`, `-`, `>` and `@`.
+Here `@` jumps to the [current counter modulo the program length](lean/Guards/VirtualResults.lean).
+Both variants can simulate any two-counter Minsky machine.
+
+These results are proved in Lean.
 
 ## Compiling the C4 interpreter
 Counters use [Zarith](https://github.com/ocaml/Zarith) for arbitrary-size
