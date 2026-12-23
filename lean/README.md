@@ -16,7 +16,8 @@ minutes and size 17 about 12. To keep the machine responsive, use
 `taskset -c 0-7 nice -n 19 lake build`.
 
 Run `lake build Guards` separately to check the proofs about
-[loop guards](../docs/loop_guards.md) and [loop nesting](../docs/loop_depth.md).
+[loop guards](../docs/loop_guards.md), [loop nesting](../docs/loop_depth.md),
+[fixed jumps](../docs/goto.md) and [computed jumps](../docs/computed_jumps.md).
 
 ## Files
 
@@ -50,6 +51,13 @@ Run `lake build Guards` separately to check the proofs about
   with both guards and the halting decider for while-zero alone.
 - `Guards/Depth.lean` compiles Minsky machines to depth 2 on three or four counters.
 - `Guards/Flat.lean` and `Guards/FlatMixed.lean` decide halting at depth 1.
+- `Guards/GotoResults.lean` collects the halting deciders and Minsky
+  simulations for the variants with jumps instead of brackets.
+- `Guards/Indirect.lean` proves a uniform time bound and decides halting
+  for computed jumps on any finite ring.
+- `Guards/Modulo.lean` decides halting for modulo jumps on one counter.
+  `Guards/VirtualResults.lean` proves that the [two-counter compiler](../docs/modulo_jumps.md)
+  preserves halting from arbitrary Minsky inputs and an all-zero target.
   `Guards.lean` checks examples and prints the axioms.
 - `counters/`: a separate project, which depends on Mathlib, proving that C4 on two counters
   has decidable halting and that three counters are universal. See its README.

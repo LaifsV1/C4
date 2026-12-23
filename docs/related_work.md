@@ -25,7 +25,9 @@ for reversible CM2 (Theorem 21). The paper gives mechanised proofs in Coq.
 This is a useful comparison for [C4's loop guards](loop_guards.md).
 A CM2 decrement both changes a counter and chooses a successor. A C4
 bracket leaves the counter alone and its destination is fixed by bracket
-matching. A separate jump-if-zero instruction would be a third model.
+matching. The [jump-if-zero variant](goto.md) separates decrement from
+the test and allows arbitrary targets. The same bound on how far a
+counter can drop between jumps helps decide halting there too.
 
 ## Holger Petersen, Efficient Computation by Three Counter Machines
 

@@ -481,6 +481,53 @@ completeness. These results are proved in Lean
 | `[ ]` and `( )` | Undecidable | Yes |
 | `[ ]` and `if zero` without `else` | Undecidable | Yes |
 
+**Jumps instead of loops:** suppose we keep `+`, `-` and `>` and replace
+both brackets with `@n`, a jump to instruction n (counting from 0).
+Every jump uses the same condition and leaves the counters alone.
+On any finite ring, halting is decidable if all jumps are unconditional
+or if the program contains only one jump instruction. The table allows
+any number of jumps of the same kind.
+These results are proved in Lean
+([docs/goto.md](docs/goto.md)).
+
+| Jump when | 1 counter | 2 counters | 3 counters |
+|---|---|---|---|
+| Always | Decidable | Decidable | Decidable |
+| Current counter is zero | Decidable | Decidable | Universal |
+| Current counter is nonzero | Decidable | Universal | Universal |
+
+With two counters, a jump on zero always lands with the counters at
+`(0, y)`, current counter first. A jump on nonzero can carry both x and y
+by storing `(x + 1, y)`. Since x + 1 is always positive, the program can
+also jump unconditionally without losing either value.
+
+**Computed jumps:** suppose we keep `+`, `-` and `>` and replace both
+brackets with `@`, which jumps to the instruction numbered by the
+current counter, counting from 0. What happens if the address is
+outside the program? In both variants, falling off the end halts.
+
+| Out-of-range jump | 1 counter | 2 counters |
+|---|---|---|
+| Halt | Decidable | Decidable |
+| Wrap modulo the program length | Decidable | Universal |
+
+If an out-of-range jump halts, halting is decidable on any finite ring.
+For every halting run, the program length and the number of counters
+alone give an upper bound on the running time.
+
+If it wraps, two counters suffice to simulate a Minsky machine, even
+when both start at 0. In a program of length `L`, each counter can
+hold both an unbounded register value `x` and a jump address `a` as
+`xL + a`. The remainder `a` doubles as a bounded virtual counter. The
+program can count it down to zero without changing `x`. On two counters,
+`>>` is a no-op, so it can be used as padding for jump destinations.
+Since `-` stops at zero, `-@` on `xL` jumps to the first instruction if
+`x` is zero and the last otherwise.
+
+These results are proved in Lean
+([docs/computed_jumps.md](docs/computed_jumps.md) and
+[docs/modulo_jumps.md](docs/modulo_jumps.md)).
+
 **Busy beaver:** BB(n) is the most steps a halting program with n commands can
 take (no I/O, matched brackets, all counters starting at 0). Values up to
 n = 17 are proved in Lean ([docs/busy_beaver_proofs.md](docs/busy_beaver_proofs.md)). For 18

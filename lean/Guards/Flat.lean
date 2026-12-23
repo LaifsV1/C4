@@ -100,7 +100,7 @@ theorem mono (p : P) (s t : List Nat) (h : leCells s t = true) :
 
 
 -- Search until the first event. The existence proof is erased at runtime.
-private def search (b : Nat → Bool) (limit : ∃ n, b n = true)
+def search (b : Nat → Bool) (limit : ∃ n, b n = true)
     (i : Nat) (hi : i ≤ Classical.choose limit) :
     {j : Nat // i ≤ j ∧ b j = true ∧ ∀ l, i ≤ l → l < j → b l = false} :=
   if h : b i = true then ⟨i,by simp [h]; intros; omega⟩
